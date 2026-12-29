@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><title>SSTV çekirdek sınaması</title><canvas id="c"></canvas><pre id="o"></pre>
+<script src="cekirdek.js"></script>
+<script>
+// Her modu kodlar, bozar (gürültü, saat hatası, frekans kayması), çözer ve karşılaştırır.
+function pattern(m) {
+  const w = m.w, h = m.outH, c = new OffscreenCanvas(w, h).getContext('2d');
+  const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#103060'); g.addColorStop(.5, '#d08040'); g.addColorStop(1, '#f0f0c0');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  ['#fff', '#ff0', '#0ff', '#0f0', '#f0f', '#f00', '#00f'].forEach((k, i) => { c.fillStyle = k; c.fillRect(w * i / 7, h * .1, w / 7 + 1, h * .25); });
+  c.fillStyle = '#000'; c.beginPath(); c.arc(w / 2, h * .65, h * .2, 0, 7); c.fill();
+  c.fillStyle = '#fff'; c.font = `bold ${h * .12}px sans-serif`; c.fillText('TEST ' + m.id, w * .27, h * .69);
+  return c.getImageData(0, 0, w, h).data;
+}
+function gauss() { return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.2831853 * Math.random()); }
+function run(id, o = {}) {
+  const m = SSTV.BYID[id], src = pattern(m), fs = o.fs || 48000;
+  const enc = SSTV.encode(m, src, { fs, call: o.call === undefined ? 'TA1TEST' : o.call, vis: o.vis !== false });
+  let x = enc.samples; const ppm = o.ppm || 0, amp = o.snr === undefined ? 0 : .9 / Math.SQRT2 / Math.pow(10, o.snr / 20) * Math.sqrt(fs / 2 / 2500);  // SNR 2,5 kHz bantta
+  let skip = Math.round((o.skip || 0) * fs), tail = Math.round(.6 * fs), pre = Math.round(1.6 * fs);
+  const N = Math.floor((x.length - skip) / (1 + ppm * 1e-6)), y = new Float32Array(pre + N + tail);
+  for (let i = 0; i < N; i++) { const t = skip + i * (1 + ppm * 1e-6), j = Math.floor(t), u = t - j; y[pre + i] = (x[j] || 0) * (1 - u) + (x[j + 1] || 0) * u; }
+  if (o.shift) { // Hilbert yerine: karmaşık FIR ile frekans kaydırma
+    const T = 129, z = new Float32Array(y.length);
+    for (let i = T; i < y.length; i++) { let a = 0, b = 0; for (let k = 0; k < T; k++) { const q = k - 64, h = q & 1 ? 2 / (Math.PI * q) * (.54 + .46 * Math.cos(Math.PI * q / 64)) : 0; if (h) b += h * y[i - k]; } a = y[i - 64]; const p = 6.283185307 * o.shift * i / fs; z[i] = a * Math.cos(p) - b * Math.sin(p); }
+    y.set(z);
+  }
+  for (let i = 0; i < y.length; i++) y[i] = y[i] * .3 + gauss() * (amp * .3 + 1e-5);
+  if (o.drop) { const a = Math.floor(y.length * .45), q = Math.round(o.drop * fs / 1000); y.copyWithin(a, a + q); y.fill(0, y.length - q); }   // ses takılması
+  const res = { id, starts: [] }; let done = null;
+  const d = new SSTV.Decoder(fs, (t, v) => { if (t === 'start') res.starts.push(v.m.id + '/' + v.how); if (t === 'done' && (!done || v.k > done.k)) done = v; if (t === 'id') res.call = v; if (t === 'meter') res.snr = v.snr; });
+  if (o.force) { d.auto = false; } if (o.bw) d.setBand(o.bw);
+  const t0 = performance.now(); let forced = false;
+  for (let i = 0; i < y.length; i += 4096) { if (o.force && !forced && i > pre + 3 * fs) { d.force(m); forced = true; } d.process(y.subarray(i, i + 4096)); }
+  if (d.rx) d.stop();
+  res.rt = +((y.length / fs) / ((performance.now() - t0) / 1000)).toFixed(0);
+  if (done) {
+    res.k = done.k + '/' + m.L; res.why = done.why; res.off = +done.off.toFixed(1); res.ppm = +(done.e * 1e6).toFixed(0); res.q = done.quality && +done.quality.toFixed(2);
+    if (done.m.w === m.w && done.m.outH === m.outH) { let s = 0; const n = done.img.length; for (let i = 0; i < n; i += 4) { const gray = m.type === 'bw'; const L = gray ? .299 * src[i] + .587 * src[i + 1] + .114 * src[i + 2] : 0; for (let c = 0; c < 3; c++) { const e = done.img[i + c] - (gray ? L : src[i + c]); s += e * e; } } res.psnr = +(10 * Math.log10(65025 / (s / (n / 4 * 3)))).toFixed(1); }
+    const cv = document.getElementById('c'); cv.width = done.m.w; cv.height = done.m.outH; cv.getContext('2d').putImageData(new ImageData(done.img, done.m.w, done.m.outH), 0, 0);
+  }
+  return res;
+}
+const fmt = r => [r.id, r.starts.join(','), r.k, r.why, 'PSNR ' + r.psnr, 'off ' + r.off, 'ppm ' + r.ppm, 'q ' + r.q, 'id ' + r.call, r.rt + 'x'].join(' | ');
+</script>
