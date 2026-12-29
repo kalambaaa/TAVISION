@@ -8,9 +8,9 @@ Windows için, analog kadranlı, eski cihaz görünümlü SSTV alıcı-vericisi.
 
 ## Kullanım videosu
 
-https://github.com/user-attachments/assets/8c60e5de-410e-443d-bf47-f7f13b502139
+https://github.com/user-attachments/assets/1483f25b-6c87-4d47-8637-a7e0cca0b3c0
 
-Türkçe anlatımlı, 2 dakika 46 saniye. Videodaki sinyaller yapay örneklerdir.
+Türkçe anlatımlı, 2 dakika 43 saniye. Videodaki sinyaller yapay örneklerdir.
 
 ## Kullanım
 
