@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAVISION · SSTV İstasyonu</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAuSSURBVHhe7Zt5VFNXHsf9s3+MhlVAlpA9iGyyL0mAsCMEXACliksRBZVNZBHhqcgmVavTU62oXabWtk617bQd2+nYxWoXl9baTpdpre0o9rQdpWrp/pvzu0ke790LhQTlCJ17zuccufe+m+/n+xIiGCdM+P8Y/mjP0ka1mTTxbSbNwg6TH3e7gbks+eLp7HYPlG7P1u5rz9ZeaTdpYQzR12bSPNph8suhnYY1OjOmurdmaw+1ZmthHHC0xTQ1mHYcdLRkaaM2Zal7NmVpYBzRtylTVUC7MmNjpia+ZYYGxisbfq+EZpPGd+MMdc/GGRoYx/S1ZKgGfjmsz1QdWp+phj8AZ2j3Cc2ZmnguQw1DUZEgh3nh3pAd6HHbkR/qBaV6GZN5IJozVAtFBTSlqx9tTlfDQDSmqSBjmjv4OE8ET6c/jQn0KldYk6RgXKw0patP9N99g/SOdWmqvqY0FdCU6XzBf4oDf3CwxhuW5CfD3euX3XaUFs2AqEAln1U2eSIsiPRmnKw0p2p8SQENacqoxlQV0NSnKEHrYZY3hGnh5NH74bcrr972fPXJU1CYE09y47O2PF7OuBGSLe8I9SmKnLUpSqBJ1E4mh6TEBULf5Rfgt/++PKaoLM4h+SNkzowb0pCirCAF1CUpKxqSlSCkNknBv+bPvrYbfv32pTHH5Y8OQrDamzis0stEfkh9soIzPwOSFVx9sgIneEpifciFUYFy+PWbF8csi/OMxKMw3EvkZ8FcQK1RwdUlKUCIKdCDXFixJBt+/frImGVHyzLikeHvJvJD0JsUUGOUcWuMchCSPtWNXNi1bhH88tXzN40L7zwMlz84wMzfKjA/eqAP7Yje5gISZFxNohyEpPEFLIRfLj87YnZsWgpTZe6EXZ1lzDpNQVYsVC/NJntvfHGYWR8umB890Id2RG9SQHWCjFudKAchfAGNRfBLzzMjZt+2cr6A+hUzmXUhF04/wO+NDJAz67aA+a0F0I7ozRdQnSDDCZ5UP/Nb4ObGBfDzpadGzJED63mpoll6Zt3evUOB+dEDfWhHvoBKg4yrjJeBkBRrAWvnw88XDw3KkUc5yE0Jh3Mv72DWhOC6VUofpmbWhbTWFfJ7u5qKmHVbwPzogT60I3qTAsoNMq7CIAMhKZa/BG1eeyf8/J+/Dsiu9hI+KJZArwu5cHI3vxdZkpcARTN1IlYUpcL2jYshJymU3/dgvh56HqyFG+ceIOdc/+wxOPFMO/Sc3cc8xkBgflKAdrLID0FvSwFSrtzgC0KSrQU0FMJPXz4+IJfe7YYQjRcf9sj+dfzatU/3w8H7q6FsQQokRU8VyfsL/jwUz4V4weuh3oQ3Cw0wWxdA5vHMz9/eyWSiwfzogT60I3qTAlbqpNwqvS8I6S9gHvz0xYFBaV1TwIfNTQmDj49th+aKWeSbFy1jKzUGf14eKffzFK3vbLuLyUOD+a0F0I7oTQoo00m5FTopCEnSuJoLqJ8LP13YPyiXzuwEfaiaCT8QRblx0NVYCNvXF8HRx5vg+FMbRDy9t4as4T4887hBw8u/PN0bguTi83bEquHyI7VMJiGYHz3Qh3ZEb76AMvMEj9FSQGd9Afz4+V8G5Ztz3TA/J5aRRfBpurN1Mbz93CbmuqH45tkNorvP+YvvfrTCg5SCax+tzoEb73czZyCYHz3Qh3bkC1ge682VxvmAEGsBbTVz4MfzDw3I8UPNoAtVMeJl85Pg6GNrmf220ntsC5zvWAhvZAUTYeFjYCHCgk5lh8C3R1qYMzrr8vkCaEf05gtYHosT/SSqzQVMk7vD2Rfa4MfPHhCxuaH/tW9lQW4MHH+yidk7UvZ2Fg9694WciJLBxT3loms76/KIB/rQjnwBJdHe3LIYbxASLXchFyo8nCAyQAb/PFAHP3y6B3r/tQvuytOJAuH68w+tJus3G3w8+lnWkTadkRdycc9K/vrO2tmWAlxEfgh6kwKKo725pTHeICRW0V8APii+3e2/p4SRz88Ih4tvbYEf/r37lrCnY7Ho8bCM3g/ug4vdK+BNvYqR50voXkGu76ydRTwS1C4iPwS9+QKKo8kET7zKXECwaooogJDN9XPgh0923TJ6378XdKFK0WPu6VjEr199pRXeKYhm5JEzM8PJns41M4kH+tCOfAFLIj25u6K8QIi1gMbSdMjQTyMPHiD4RrStKR/6Pr7vlnL4/jKRPD4Lvz69jdn3YVWmSP70zDC4fsa8r2NNLl8A7YjefAFLInGiH4PSXEBHTQ58fWoL5GeEwUuPVEFtSSpsW5cHfR/de8vJSQoWFdBSZWL2WPmwKqNf/vQWfh7zowf60I58AYsiPblFkV4gRM8XYILvP9wx6jy3dyVz97880cbsE/JZawFcO9UlmsP86IE+tCN6kwKKwj25hRGeIESvdDYXsDobvv/gnlEnxxgkvvuV9uXA/OYCnEV+CHrzBRSFkwkencJcQHt1Ftx4f+uo8mx3KXX3PeGLYy3MvuGA+dEDfWhHvoD5oR7cgrApIKS/gBlw49zdowpz9yvsz4D5rQXQjuhNCigM9eDuDJ0CQuLklgKqMuH6e52jxt929/+OwXr3L7zazOwbLpgfPdCHdkRvcwEhHlzhdA8QEit3shSQAdfPto8apXPjRAXg1/QeW8D86IE+tCN6kwLmhnhw80I8QEiszFJAZTpcf7d1VDh9uEokj+Acvc8WMD8pQOYk8kPQ21xAkBs3N9gdhMRYCmirTINr77SMCssLYkTy+DW9x1YwP3qgD+2I3qSA/CA3riDYHYTwBVSkwrUzG245p57s/7W5FZyj99kK5rcWQDuiNylgTpAblxfkBkKifR0tBaTAtdPcTefjv1fDKw8t5VloCqPufjRzjT1gfvRAH9oRvc0FBLhxcwLdQEiUtYDyZPjuVNNN44XuRZCTaP7Z4vc4ebCMudYeMD96oA/tiN6kgFkBrtzswMkgpL+AJPjuZOOIufTKGqhZrGdEByImyBfO/6OKOcMeML+1ANoRvfkCZgXgRD+RUksBq4zw3dsNI+L8i5VgjBD/WDsUEdOk8N7hMuYsW8H86IE+tCNfQK6/K5c7bTIIibAU0LoqAXrfqh0R5XdGM4LDIS8lgDnLVjA/eqAP7YjepACTvyuX4+8KQiJ8zJ8Nal0ZD71v1tjNwa1zGDFb+HN9OnOmLWB+UoCPg8gPQW++AJN5giecL8AAvW9U240xQsFI2ULENB/mTFvA/OiBPrQjX0CWnyuXPdUVhET4mF8CdYui4erxSrt49+ASRsge8Bz67OHSVZnIF0A7ojcpINPPmZvh5wJCDHJzAcYwKVx9vdwunr5nNiNjD0905TJnD5eqwjDzu4DUUeSHoDcpIEPrXJepdQEhaWrzb4TkbhL48kgJXD220mb2rc9kZOzh7upE5uzhogv0JB6JCieRH0FjKSBN61KQoXUGGo37JHJx2exguPJaqc08sTmLkbGHfVw6c/Zw2F5j/gYoc53IuFmoIwWkapzj0zXOQJOodAIvJ/NnBZuKI+Grl4rhyqvLhs2xvXmMjD289fBc5uyh2NVgBJmbhGSPkzkybkiqxsn8gWmTVOKQpnaCgbC+HZK3Eq07VM4LgU3Lo4eNn48L+ccVe1F7OcOGkijm3IHoWhUHTcUREBcwhc8c5ClhnKxkqCT9/28gReV0NEXlBAOhkzmCcvLY+aQ4InWeCDG+DoyLlWSl03leHkeS0nFZstIRfo84XwcI85JAsOek25bpnhKI9XVgsjMoHNpEBeAwyh3PJCkcYfzj0GOQSu+g/ScYFZJ4o9wRxjuJcon4f4sIh0EqqUiQOcA4ZivtzAyD1LEuXuYA45D7aNdBh0Eqidf7OvQYfB1grKP3dbhikDouox2HHAbphDt00kl1Op9J5/VSCYw1dD6SHr3PpK0GqcSBdrN5xEglwbHek+pivSXcmEA6MYp2GGj8D0E5o+YhO4r5AAAAAElFTkSuQmCC">
+<style>
+:root{
+  --enamel:#59675c; --enamel-hi:#74836f; --enamel-lo:#3d483f; --engrave:#f0ead2; --engrave-dim:#c9ccb4;
+  --wood:#4b2814; --wood-hi:#7a4524; --wood-lo:#24110a; --glass:#0b0f0c; --brass:#c2a05a; --brass-lo:#6d5426;
+  --cream:#f3e5bd; --ink:#2a2118; --red:#c5331d; --vfd:#86f5d2; --p7:#d8f06a; --bake:#1d1714;
+  --lab:"Bahnschrift","DIN Alternate","Oswald","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:#17110d}
+body{margin:0;min-height:100vh;padding:18px;font:15px/1.35 var(--lab);color:var(--engrave);
+  background:radial-gradient(120% 80% at 50% 0,#3a2c20,#17110d 70%) fixed}
+button,select,input{font:inherit;color:inherit}
+.cabinet{max-width:1500px;margin:auto;padding:16px 30px 24px;border-radius:14px;
+  background:
+    repeating-linear-gradient(91deg,rgba(0,0,0,.13) 0 1px,transparent 1px 5px,rgba(255,190,120,.05) 5px 6px,transparent 6px 13px),
+    repeating-linear-gradient(89.4deg,rgba(20,6,0,.2) 0 3px,transparent 3px 31px),
+    linear-gradient(180deg,var(--wood-hi),var(--wood) 12%,var(--wood) 80%,var(--wood-lo));
+  box-shadow:0 30px 70px #000a,inset 0 2px 1px #ffcf9a55,inset 0 -3px 6px #000a}
+.panel{position:relative;border-radius:6px;padding:16px 20px 20px;
+  background:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.6px) 0 0/5px 5px,radial-gradient(rgba(0,0,0,.13) 1px,transparent 1.7px) 2px 3px/7px 6px,
+    linear-gradient(170deg,var(--enamel-hi),var(--enamel) 28%,#4d5a50 100%);
+  box-shadow:0 0 0 2px #1b120c,0 0 0 4px var(--brass-lo),inset 0 1px 0 #ffffff40,inset 0 -2px 6px #0006}
+.screw{position:absolute;width:13px;height:13px;border-radius:50%;background:linear-gradient(35deg,transparent 44%,#2b2414 44% 56%,transparent 56%),radial-gradient(circle at 35% 30%,#f0dca0,var(--brass) 45%,var(--brass-lo))}
+.screw:nth-of-type(1){left:6px;top:6px}.screw:nth-of-type(2){right:6px;top:6px}.screw:nth-of-type(3){left:6px;bottom:6px}.screw:nth-of-type(4){right:6px;bottom:6px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 8px 14px}
+.plate{display:flex;align-items:baseline;gap:12px;padding:5px 16px 6px;border-radius:3px;color:#2b1f0a;
+  background:linear-gradient(175deg,#e6cf90,var(--brass) 45%,#967635);box-shadow:0 1px 3px #0009,inset 0 0 0 1px #fff3,inset 0 0 0 2px #5a441c88}
+.plate h1{margin:0;font-size:25px;font-weight:700;letter-spacing:.02em}
+.plate span{font-size:14px}
+.lamps{display:flex;gap:20px;flex-wrap:wrap}
+.lamp{display:flex;align-items:center;gap:7px;font-size:14px}
+.lamp i{width:17px;height:17px;border-radius:50%;border:2px solid #26211a;background:radial-gradient(circle at 35% 30%,#fff5,transparent 40%),var(--c);filter:brightness(.36) saturate(.8);transition:filter .12s}
+.lamp.on i{filter:none;box-shadow:0 0 14px 3px var(--c)}
+
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.meter{padding:9px;border-radius:9px;background:linear-gradient(160deg,#3a302a,var(--bake) 40%,#0f0b09);box-shadow:0 3px 7px #0008,inset 0 1px 1px #fff3}
+.meter canvas{display:block;width:100%;aspect-ratio:1.72;border-radius:4px}
+
+.deck{display:grid;grid-template-columns:minmax(0,1.22fr) 268px minmax(0,1fr);gap:20px;align-items:start}
+h2{margin:0 0 7px;font-size:17px;font-weight:600;text-shadow:0 1px 0 #0007}
+.crt{position:relative;padding:15px;border-radius:24px;background:linear-gradient(155deg,#332a25,var(--bake) 35%,#0c0908);box-shadow:0 4px 10px #0009,inset 0 1px 1px #fff3}
+.tube{position:relative;border-radius:15px/19px;overflow:hidden;background:var(--glass);box-shadow:inset 0 0 0 2px #000;aspect-ratio:320/256;display:grid;place-items:center}
+.tube canvas{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.tube:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(90% 60% at 28% 4%,#ffffff1c,transparent 55%),repeating-linear-gradient(0deg,#0000 0 2px,#0000001c 2px 3px);box-shadow:inset 0 0 50px #000a}
+.idle{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--p7);font-size:17px;gap:4px;text-shadow:0 0 12px #b8d94a88}
+.idle small{font-size:14px;opacity:.8}
+.idle[hidden]{display:none}
+.vfd{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.3fr;gap:1px;margin:12px 0;border-radius:5px;overflow:hidden;background:#17332b;box-shadow:inset 0 0 0 2px #000,0 1px 0 #fff3}
+.vfd div{background:#04100d;padding:5px 10px 6px;min-width:0}
+.vfd b{display:block;font:600 17px/1.3 Consolas,monospace;color:var(--vfd);text-shadow:0 0 9px #59e8be88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vfd span{font-size:12px;color:#6fa594}
+
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:end;margin-top:11px}
+.key{border:0;cursor:pointer;padding:9px 14px 10px;border-radius:4px;color:var(--ink);background:linear-gradient(#fbf1d2,#dccb9d 70%,#c2ae7c);
+  box-shadow:0 4px 0 #6b5c3c,0 5px 7px #000a,inset 0 1px 0 #fff;white-space:nowrap;transition:transform .06s,box-shadow .06s}
+.key:hover{filter:brightness(1.05)}
+.key:active,.key[aria-pressed=true]{transform:translateY(3px);box-shadow:0 1px 0 #6b5c3c,0 1px 2px #000a,inset 0 2px 5px #0004}
+.key[aria-pressed=true]{background:linear-gradient(#f5c866,#e79f38)}
+.key.red{color:#fff3e4;background:linear-gradient(#e2573c,var(--red) 60%,#8f1f10);box-shadow:0 4px 0 #58120a,0 5px 7px #000a,inset 0 1px 0 #ffb09a}
+.key.red[aria-pressed=true]{background:linear-gradient(#ff7b52,#f0401f);box-shadow:0 1px 0 #58120a,0 0 18px #ff5a3090}
+.key:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid #ffd76a;outline-offset:3px}
+label.f{display:grid;gap:3px;font-size:14px;color:var(--engrave-dim);flex:1 1 130px;min-width:0}
+select,input[type=text]{width:100%;min-width:0;padding:7px 9px;border:0;border-radius:3px;background:#17130f;color:#f6d58c;box-shadow:inset 0 2px 4px #000,0 1px 0 #fff3;height:36px}
+select option,select optgroup{background:#17130f;color:#f6d58c}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;padding:3px 0}
+.sw input{appearance:none;width:17px;height:30px;margin:0;border-radius:9px;cursor:pointer;background:radial-gradient(circle at 50% 74%,#f3efe2 0 4px,#8f8b80 5px 6px,transparent 7px),#1b1613;box-shadow:inset 0 0 0 1.5px var(--brass-lo),inset 0 1px 4px #000}
+.sw input:checked{background:radial-gradient(circle at 50% 26%,#fff 0 4px,#b6b1a2 5px 6px,transparent 7px),#1b1613}
+
+.mid{display:grid;gap:14px}
+.scope{padding:11px;border-radius:12px;background:linear-gradient(155deg,#332a25,var(--bake) 40%,#0c0908);box-shadow:0 3px 8px #0009,inset 0 1px 1px #fff3}
+.scope canvas{display:block;width:100%;height:236px;border-radius:7px;background:#070b06}
+.knobs{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px}
+.knob{display:grid;justify-items:center;gap:3px;text-align:center;font-size:14px}
+.dial{--a:0deg;position:relative;width:66px;height:66px;border-radius:50%;cursor:ns-resize;touch-action:none;
+  background:repeating-conic-gradient(#0d0a08 0 6deg,#3f3630 6deg 12deg);box-shadow:0 5px 9px #000a,0 0 0 3px #0003}
+.dial:before{content:"";position:absolute;inset:8px;border-radius:50%;background:conic-gradient(from 40deg,#c6c4b8,#77756b,#d9d7cb,#807e74,#c9c7bb,#6f6d63,#c6c4b8)}
+.dial:after{content:"";position:absolute;left:50%;top:3px;width:4px;height:23px;margin-left:-2px;border-radius:2px;background:#fff6df;box-shadow:0 0 0 1px #0008;transform-origin:2px 30px;transform:rotate(var(--a))}
+.knob output{font:600 14px Consolas,monospace;color:#ffe3a0}
+.seg{display:flex;grid-column:1/-1}
+.seg .key{flex:1;padding:7px 4px 8px;border-radius:0;font-size:14px}.seg .key:first-child{border-radius:4px 0 0 4px}.seg .key:last-child{border-radius:0 4px 4px 0}
+
+.arch{margin-top:18px;padding-top:12px;border-top:2px groove #8c9a84}
+.film{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-color:var(--brass) #0004}
+.shot{flex:0 0 172px;background:var(--cream);color:var(--ink);padding:7px 7px 8px;border-radius:2px;box-shadow:0 3px 7px #0009}
+.shot img{display:block;width:100%;height:122px;object-fit:contain;background:#0c0c0c}
+.shot p{margin:5px 0;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.shot div{display:flex;gap:4px}
+.shot button{flex:1;border:1px solid #a08a58;background:#fff8e2;color:var(--ink);border-radius:2px;font-size:13px;padding:4px 2px;cursor:pointer}
+.empty{color:var(--engrave-dim);margin:2px 0 8px}
+#msg{min-height:22px;margin:12px 0 0;color:#ffe3a0;font-size:15px}
+.drop{outline:3px dashed #ffd76a;outline-offset:-10px}
+@media(max-width:1120px){.deck{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;grid-row:2;grid-template-columns:1fr 1fr;align-items:center}.meters{grid-template-columns:1fr 1fr}.knobs{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){body{padding:6px}.cabinet{padding:8px}.panel{padding:16px 12px}.deck,.mid{grid-template-columns:minmax(0,1fr)}.mid{grid-row:auto}.meters{gap:8px}.meter{padding:5px}.knobs{grid-template-columns:1fr 1fr}.vfd{grid-template-columns:1fr 1fr}.vfd div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main class="cabinet"><div class="panel">
+  <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
+  <header>
+    <div class="plate"><h1>TAVISION</h1><span>SSTV alıcı-verici</span></div>
+    <div class="lamps">
+      <span class="lamp" id="lPow" style="--c:#ffb52e"><i></i>Ses açık</span>
+      <span class="lamp" id="lVis" style="--c:#4fb4ff"><i></i>VIS</span>
+      <span class="lamp" id="lSync" style="--c:#6fe05a"><i></i>Senkron</span>
+      <span class="lamp" id="lRx" style="--c:#6fe05a"><i></i>Alım</span>
+      <span class="lamp" id="lTx" style="--c:#ff4326"><i></i>Yayın</span>
+    </div>
+  </header>
+
+  <section class="meters" aria-label="Göstergeler">
+    <div class="meter"><canvas id="mSig" role="img" aria-label="Sinyal gücü"></canvas></div>
+    <div class="meter"><canvas id="mSnr" role="img" aria-label="Sinyal gürültü oranı"></canvas></div>
+    <div class="meter"><canvas id="mFrq" role="img" aria-label="Video frekansı"></canvas></div>
+    <div class="meter"><canvas id="mOut" role="img" aria-label="Çıkış seviyesi"></canvas></div>
+  </section>
+
+  <div class="deck">
+    <section aria-label="Alıcı">
+      <h2>Alıcı</h2>
+      <div class="crt" id="rxDrop"><div class="tube"><canvas id="rx" width="320" height="256"></canvas>
+        <div class="idle" id="rxIdle">Alıcı kapalı<small>Dinle'ye basın ya da bir ses dosyası bırakın</small></div></div></div>
+      <div class="vfd" aria-live="off">
+        <div><span>Mod</span><b id="vMode">----</b></div><div><span>Satır</span><b id="vLine">---</b></div>
+        <div><span>Kayma</span><b id="vOff">0 Hz</b></div><div><span>Saat hatası</span><b id="vPpm">0 ppm</b></div>
+        <div><span>Gelen kimlik</span><b id="vId">------</b></div>
+      </div>
+      <div class="row">
+        <button class="key" id="bListen" aria-pressed="false">Dinle</button>
+        <button class="key" id="bPc" aria-pressed="false" title="Ekran paylaşımı penceresinde ses paylaşımını açın">Bilgisayar sesi</button>
+        <button class="key" id="bFile">Ses dosyası çöz</button><input type="file" id="fAudio" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a" hidden>
+        <button class="key" id="bStop">Resmi kes</button>
+      </div>
+      <div class="row">
+        <label class="f">Ses girişi<select id="inDev"><option value="">Varsayılan giriş</option></select></label>
+        <label class="f">Elle başlatılacak mod<select id="rxMode"></select></label>
+        <button class="key" id="bForce" title="VIS kodu kaçtıysa seçili modla çözmeye başlar">Elle başlat</button>
+      </div>
+    </section>
+
+    <section class="mid" aria-label="Tayf ve ayarlar">
+      <div class="scope"><canvas id="scope" role="img" aria-label="Ses tayfı ve şelale"></canvas></div>
+      <div class="knobs" id="knobs">
+        <div class="seg" role="group" aria-label="Alıcı bant genişliği">
+          <button class="key" data-bw="1000">Geniş</button><button class="key" data-bw="850">Orta</button><button class="key" data-bw="750">Dar</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Verici">
+      <h2>Verici</h2>
+      <div class="crt" id="txDrop"><div class="tube"><canvas id="tx" width="320" height="256"></canvas></div></div>
+      <div class="row">
+        <button class="key red" id="bTx" style="min-width:104px" aria-pressed="false">Yayına çık</button>
+        <button class="key" id="bPic">Resim seç</button><input type="file" id="fPic" accept="image/*" hidden>
+        <button class="key" id="bCard">Test kartı</button>
+        <button class="key" id="bWav">WAV kaydet</button>
+      </div>
+      <div class="row">
+        <label class="f">Gönderim modu<select id="txMode"></select></label>
+        <label class="f">Ses çıkışı<select id="outDev"><option value="">Varsayılan çıkış</option></select></label>
+      </div>
+      <div class="row">
+        <label class="f">Çağrı işareti<input type="text" id="call" maxlength="16" placeholder="TA1ABC" autocomplete="off"></label>
+        <label class="f" style="flex-grow:2">Resme yazılacak metin<input type="text" id="text" maxlength="60" placeholder="CQ SSTV" autocomplete="off"></label>
+      </div>
+      <div class="row" style="gap:6px 18px">
+        <label class="sw"><input type="checkbox" id="oLoop" checked>İç döngü (kendi yayınını çöz)</label>
+        <label class="sw"><input type="checkbox" id="oVox" checked>VOX tonu</label>
+        <label class="sw"><input type="checkbox" id="oFsk" checked>FSK kimlik</label>
+        <label class="sw"><input type="checkbox" id="oCrop" checked>Kırparak doldur</label>
+        <button class="key" id="bPtt" aria-pressed="false" title="Yayında RTS ve DTR hatlarını çeker">Seri PTT bağla</button>
+      </div>
+    </section>
+  </div>
+
+  <p id="msg" role="status"></p>
+  <section class="arch" aria-label="Arşiv"><h2>Alınan resimler</h2><p class="empty" id="empty">Henüz resim yok. Tamamlanan her alım buraya kendiliğinden kaydedilir.</p><div class="film" id="film"></div></section>
+</div></main>
+
+<script>
+/* SSTV çekirdeği: mod tablosu, kodlayıcı, çözücü. DOM kullanmaz, bağımlılığı yoktur. */
+(function (root) {
+'use strict';
+
+/* ---------- Mod tablosu ----------
+   Bir satır, sıralı parçalardan oluşur; hem kodlayıcı hem çözücü aynı tanımı kullanır.
+   ['S',ms] senkron  ['F',ms,Hz] sabit ton  ['C',ms,kanal] resim verisi (w piksel) */
+const S = d => ['S', d], F = (d, f) => ['F', d, f], C = (d, c) => ['C', d, c];
+const MODES = [];
+function add(o) {
+  o.lh = o.lh || 1; o.sf = 1200; o.lo = 1500; o.hi = 2300;
+  if (o.narrow) { o.sf = 1900; o.lo = 2044; }
+  o.outH = o.h * o.lh;
+  if (typeof o.line !== 'function') { const it = o.line; o.line = () => it; }
+  let t = 0; o.syncAt = -1;
+  for (const i of o.line(0)) { if (i[0] === 'S') { o.syncAt = t; o.syncD = i[1]; } t += i[1]; }
+  if (!o.T) o.T = t;
+  o.sec = o.T * o.L / 1000;
+  if (o.vis !== undefined && o.raw === undefined) {
+    let p = 0; for (let b = 0; b < 7; b++) p ^= o.vis >> b & 1;
+    o.raw = o.vis | p << 7;
+  }
+  MODES.push(o);
+}
+const rgb = (id, name, fam, vis, w, h, T, line, x) => add(Object.assign({ id, name, fam, vis, w, h, L: h, T, type: 'rgb', line }, x));
+
+const martin = tw => [S(4.862), F(.572, 1500), C(tw, 'G'), F(.572, 1500), C(tw, 'B'), F(.572, 1500), C(tw, 'R'), F(.572, 1500)];
+rgb('M1', 'Martin M1', 'Martin', 44, 320, 256, 446.446, martin(146.432));
+rgb('M2', 'Martin M2', 'Martin', 40, 320, 256, 226.798, martin(73.216));
+rgb('M3', 'Martin M3', 'Martin', 36, 320, 128, 446.446, martin(146.432), { lh: 2 });
+rgb('M4', 'Martin M4', 'Martin', 32, 320, 128, 226.798, martin(73.216), { lh: 2 });
+const scottie = tw => [F(1.5, 1500), C(tw, 'G'), F(1.5, 1500), C(tw, 'B'), S(9), F(1.5, 1500), C(tw, 'R')];
+rgb('S1', 'Scottie S1', 'Scottie', 60, 320, 256, 428.22, scottie(138.24), { pre: 9 });
+rgb('S2', 'Scottie S2', 'Scottie', 56, 320, 256, 277.692, scottie(88.064), { pre: 9 });
+rgb('S3', 'Scottie S3', 'Scottie', 52, 320, 128, 428.22, scottie(138.24), { pre: 9, lh: 2 });
+rgb('S4', 'Scottie S4', 'Scottie', 48, 320, 128, 277.692, scottie(88.064), { pre: 9, lh: 2 });
+rgb('SDX', 'Scottie DX', 'Scottie', 76, 320, 256, 1050.3, scottie(345.6), { pre: 9 });
+
+add({ id: 'R36', name: 'Robot 36', fam: 'Robot', vis: 8, w: 320, h: 240, L: 240, T: 150, type: '420',
+  line: (a => k => a[k & 1])([0, 1].map(o => [S(9), F(3, 1500), C(88, 'Y'), ['F', 4.5, o ? 2300 : 1500, 'P'], F(1.5, 1900), C(44, 'C')])) });
+add({ id: 'R72', name: 'Robot 72', fam: 'Robot', vis: 12, w: 320, h: 240, L: 240, T: 300, type: 'yuv',
+  line: [S(9), F(3, 1500), C(138, 'Y'), F(4.5, 1500), F(1.5, 1900), C(69, 'U'), F(4.5, 2300), F(1.5, 1900), C(69, 'V')] });
+add({ id: 'R24', name: 'Robot 24', fam: 'Robot', vis: 4, w: 320, h: 120, lh: 2, L: 120, T: 200, type: 'yuv',
+  line: [S(6), F(2, 1500), C(92, 'Y'), F(3, 1500), F(1, 1900), C(46, 'U'), F(3, 2300), F(1, 1900), C(46, 'V')] });
+add({ id: 'BW8', name: 'Robot S/B 8', fam: 'Robot', vis: 2, w: 320, h: 120, lh: 2, L: 120, T: 66.89709, type: 'bw', line: [S(6), F(2, 1500), C(58.89709, 'Y')] });
+add({ id: 'BW12', name: 'Robot S/B 12', fam: 'Robot', vis: 6, raw: 0x86, w: 320, h: 120, lh: 2, L: 120, T: 100, type: 'bw', line: [S(6), F(2, 1500), C(92, 'Y')] });
+add({ id: 'BW24', name: 'Robot S/B 24', fam: 'Robot', vis: 10, w: 320, h: 240, L: 240, T: 100, type: 'bw', line: [S(7), C(93, 'Y')] });
+
+const pair = (id, name, fam, code, w, h, tw, s, p, x) => add(Object.assign({ id, name, fam, w, h, L: h / 2, type: 'pd',
+  line: [S(s), F(p, x && x.narrow ? 2044 : 1500), C(tw, 'Y'), C(tw, 'U'), C(tw, 'V'), C(tw, 'Z')] }, code, x));
+for (const [n, v, w, h, tw] of [[50, 93, 320, 256, 91.52], [90, 99, 320, 256, 170.24], [120, 95, 640, 496, 121.6], [160, 98, 512, 400, 195.584],
+  [180, 96, 640, 496, 183.04], [240, 97, 640, 496, 244.48], [290, 94, 800, 616, 228.8]])
+  pair('PD' + n, 'PD ' + n, 'PD', { vis: v }, w, h, tw, 20, 2.08);
+
+for (const [n, v, s, p, tw, T] of [[3, 113, 5.208, 1.042, 133.333, 409.375], [5, 114, 7.813, 1.562375, 200, 614.0625], [7, 115, 10.417, 2.083, 266.667, 818.75]])
+  rgb('P' + n, 'Pasokon P' + n, 'Pasokon', v, 640, 496, T, [S(s), F(p, 1500), C(tw, 'R'), F(p, 1500), C(tw, 'G'), F(p, 1500), C(tw, 'B'), F(p, 1500)]);
+
+for (const [n, v, s, tw, T] of [[60, 59, 5.5006, 78.128, 240.3846], [120, 63, 5.52248, 156.5, 475.52248], [180, 55, 5.5437, 235, 711.0437]])
+  rgb('SC' + n, 'Wraase SC2-' + n, 'Wraase', v, 320, 256, T, [S(s), F(.5, 1500), C(tw, 'R'), C(tw, 'G'), C(tw, 'B')]);
+
+rgb('AVT', 'AVT 90', 'AVT', 68, 320, 240, 375, [C(125, 'R'), C(125, 'G'), C(125, 'B')]);
+
+for (const [n, r, tw] of [[73, 0x25, 140], [115, 0x29, 223], [140, 0x2a, 270], [175, 0x2c, 340]])
+  pair('MP' + n, 'MMSSTV MP' + n, 'MMSSTV', { raw: r << 8 | 0x23 }, 320, 256, tw, 9, 1);
+const mr = (id, name, r, w, h, tw) => add({ id, name, fam: 'MMSSTV', raw: r << 8 | 0x23, w, h, L: h, type: 'yuv',
+  line: [S(9), F(1, 1500), C(tw, 'Y'), F(.1, 1500), C(tw / 2, 'U'), F(.1, 1500), C(tw / 2, 'V'), F(.1, 1500)] });
+for (const [n, r, tw] of [[73, 0x45, 138], [90, 0x46, 171], [115, 0x49, 220], [140, 0x4a, 269], [175, 0x4c, 337]]) mr('MR' + n, 'MMSSTV MR' + n, r, 320, 256, tw);
+for (const [n, r, tw] of [[180, 0x85, 176.5], [240, 0x86, 236.5], [280, 0x89, 277.5], [320, 0x8a, 317.5]]) mr('ML' + n, 'MMSSTV ML' + n, r, 640, 496, tw);
+for (const [n, c, tw] of [[73, 2, 140], [110, 4, 212], [140, 5, 270]])
+  pair('MN' + n, 'MMSSTV MN' + n, 'Dar bant', { nvis: c }, 320, 256, tw, 9, 1, { narrow: true });
+for (const [n, c, tw] of [[110, 0x14, 140], [140, 0x15, 180], [180, 0x16, 232]])
+  rgb('MC' + n, 'MMSSTV MC' + n, 'Dar bant', undefined, 320, 256, 0, [S(8), F(.5, 2044), C(tw, 'R'), C(tw, 'G'), C(tw, 'B')], { nvis: c, narrow: true });
+
+const BYID = {}, BYRAW = {}, BYN = {};
+for (const m of MODES) { BYID[m.id] = m; if (m.raw !== undefined) BYRAW[m.raw] = m; if (m.nvis) BYN[m.nvis] = m; }
+
+const AVT_BIT = 9.7646, AVT_FRAME = 165.9982;
+
+/* ---------- Kodlayıcı ---------- */
+function planesFrom(m, rgba) {
+  const { w, h, lh } = m, P = {}, n = w * h;
+  const R = new Float32Array(n), G = new Float32Array(n), B = new Float32Array(n);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let r = 0, g = 0, b = 0;
+    for (let j = 0; j < lh; j++) { const i = ((y * lh + j) * w + x) * 4; r += rgba[i]; g += rgba[i + 1]; b += rgba[i + 2]; }
+    const o = y * w + x; R[o] = r / lh; G[o] = g / lh; B[o] = b / lh;
+  }
+  if (m.type === 'rgb') return { R, G, B };
+  const Y = new Float32Array(n), U = new Float32Array(n), V = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const r = R[i], g = G[i], b = B[i];
+    Y[i] = 16 + .003906 * (65.738 * r + 129.057 * g + 25.064 * b);
+    U[i] = 128 + .003906 * (112.439 * r - 94.154 * g - 18.285 * b);   // R-Y
+    V[i] = 128 + .003906 * (-37.945 * r - 74.494 * g + 112.439 * b);  // B-Y
+  }
+  if (m.type === 'yuv') return { Y, U, V };
+  if (m.type === 'bw') return { Y };
+  const avg = (A, y, x) => (A[y * w + x] + A[(y + 1) * w + x]) / 2;
+  if (m.type === '420') {
+    P.Y = Y; P.C = new Float32Array(n);
+    for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x++) { P.C[y * w + x] = avg(U, y, x); P.C[(y + 1) * w + x] = avg(V, y, x); }
+    return P;
+  }
+  for (const c of 'YUVZ') P[c] = new Float32Array(w * m.L);
+  for (let k = 0; k < m.L; k++) for (let x = 0; x < w; x++) {
+    const o = k * w + x;
+    P.Y[o] = Y[2 * k * w + x]; P.Z[o] = Y[(2 * k + 1) * w + x]; P.U[o] = avg(U, 2 * k, x); P.V[o] = avg(V, 2 * k, x);
+  }
+  return P;
+}
+
+function encode(m, rgba, o) {
+  o = Object.assign({ fs: 48000, vox: true, call: '', amp: .9, vis: true }, o);
+  const segs = []; let total = 0;
+  const tone = (f, ms) => { segs.push(f, ms); total += ms; };
+  const fsk = c => { for (let i = 0; i < 6; i++) tone(c >> i & 1 ? 1900 : 2100, 22); };
+  if (o.vox) for (const f of m.narrow ? [1900, 2300, 1900, 2300] : [1900, 1500, 1900, 1500, 2300, 1500, 2300, 1500]) tone(f, 100);
+  if (o.vis) {
+    if (m.narrow) {
+      tone(1900, 300); tone(2100, 100); tone(1900, 22);
+      fsk(0x2d); fsk(0x15); fsk(m.nvis); fsk(m.nvis ^ 0x15);
+    } else for (let r = m.id === 'AVT' ? 3 : 1; r--;) {
+      tone(1900, 300); tone(1200, 10); tone(1900, 300); tone(1200, 30);
+      for (let i = 0; i < (m.raw > 255 ? 16 : 8); i++) tone(m.raw >> i & 1 ? 1100 : 1300, 30);
+      tone(1200, 30);
+    }
+    if (m.id === 'AVT') {
+      for (let c = 0x5f; c >= 0x40; c--) {
+        const word = c << 8 | 255 - c; tone(1900, AVT_BIT);
+        for (let i = 15; i >= 0; i--) tone(word >> i & 1 ? 2200 : 1600, AVT_BIT);
+      }
+      tone(1900, .30514375);
+    }
+  }
+  if (m.pre) tone(m.sf, m.pre);
+  const header = total, P = planesFrom(m, rgba), sc = (m.hi - m.lo) / 255;
+  for (let k = 0; k < m.L; k++) {
+    let used = 0;
+    for (const it of m.line(k)) {
+      used += it[1];
+      if (it[0] === 'S') tone(m.sf, it[1]);
+      else if (it[0] === 'F') tone(it[2], it[1]);
+      else { const p = P[it[2]], d = it[1] / m.w; for (let x = 0; x < m.w; x++) tone(m.lo + p[k * m.w + x] * sc, d); }
+    }
+    const rest = m.T - used;            // tablo yuvarlama farkı
+    if (rest > 1e-6) tone(m.lo, rest);
+  }
+  const imgEnd = total;
+  tone(m.narrow ? 1900 : 1500, 300);
+  const call = (o.call || '').toUpperCase().replace(/[^\x20-\x5f]/g, '').slice(0, 16);
+  if (call) {
+    tone(2100, 100); tone(1900, 22); fsk(0x2a);
+    let s = 0; for (const ch of call) { const c = ch.charCodeAt(0) - 0x20; s ^= c; fsk(c); }
+    fsk(1); fsk(s & 63); tone(2100, 100);
+  }
+  const N = Math.ceil(total * o.fs / 1000), out = new Float32Array(N), tp = 2 * Math.PI;
+  let n = 0, t = 0, ph = 0;
+  for (let i = 0; i < segs.length; i += 2) {
+    t += segs[i + 1]; const end = Math.min(N, t * o.fs / 1000), inc = tp * segs[i] / o.fs;
+    while (n < end) { out[n++] = Math.sin(ph) * o.amp; ph += inc; if (ph > tp) ph -= tp; }
+  }
+  const ramp = Math.min(N >> 1, Math.round(o.fs * .004));
+  for (let i = 0; i < ramp; i++) { const g = i / ramp; out[i] *= g; out[N - 1 - i] *= g; }
+  return { samples: out, fs: o.fs, header, imgEnd, total };
+}
+
+/* ---------- Ölçüm için FFT ---------- */
+class Spectrum {
+  constructor(fs) {
+    this.n = 2048; this.fs = fs; this.hop = Math.round(fs / 25); this.buf = new Float32Array(this.n); this.p = 0; this.c = 0;
+    this.win = Float32Array.from({ length: this.n }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / this.n));
+    this.cos = Float64Array.from({ length: this.n / 2 }, (_, i) => Math.cos(2 * Math.PI * i / this.n));
+    this.sin = Float64Array.from({ length: this.n / 2 }, (_, i) => Math.sin(2 * Math.PI * i / this.n));
+    this.re = new Float64Array(this.n); this.im = new Float64Array(this.n);
+    this.bins = Math.ceil(3200 * this.n / fs); this.hz = fs / this.n; this.noise = 0;
+  }
+  push(x) { this.buf[this.p] = x; this.p = (this.p + 1) % this.n; if (++this.c >= this.hop) { this.c = 0; return true; } return false; }
+  run() {
+    const { n, re, im } = this; let sq = 0, pk = 0;
+    for (let i = 0, j = 0; i < n; i++) {
+      const v = this.buf[(this.p + i) % n]; sq += v * v; if (Math.abs(v) > pk) pk = Math.abs(v);
+      re[j] = v * this.win[i]; im[j] = 0;
+      let b = n >> 1; while (j & b) { j ^= b; b >>= 1; } j |= b;
+    }
+    for (let s = 2; s <= n; s <<= 1) {
+      const h = s >> 1, q = n / s;
+      for (let a = 0; a < n; a += s) for (let k = 0; k < h; k++) {
+        const c = this.cos[k * q], d = -this.sin[k * q], u = a + k, v = u + h;
+        const r = re[v] * c - im[v] * d, i = re[v] * d + im[v] * c;
+        re[v] = re[u] - r; im[v] = im[u] - i; re[u] += r; im[u] += i;
+      }
+    }
+    // Tam ölçekli sinüsün toplam gücü 0 dB olacak şekilde ölçeklenir
+    const k = 4 / (n * n) / 1.5 * 4 / 2 * 1, pw = new Float32Array(this.bins); let sig = 0, sb = 0;
+    const lo = Math.round(1050 / this.hz), hi = Math.round(2350 / this.hz), all = [];
+    for (let i = 1; i < this.bins; i++) {
+      pw[i] = (re[i] * re[i] + im[i] * im[i]) * k;
+      if (i >= lo && i <= hi) { sig += pw[i]; sb++; }
+      const f = i * this.hz; if (f > 500 && f < 2700) all.push(pw[i]);
+    }
+    all.sort((a, b) => a - b);
+    const ns = all[Math.floor(all.length * .2)] / .223;
+    this.noise = this.noise ? this.noise * .9 + ns * .1 : ns;
+    const nb = this.noise * sb;
+    return { power: pw, hz: this.hz, level: 10 * Math.log10(sig + 1e-12), snr: 10 * Math.log10(Math.max(1e-3, (sig - nb) / (nb + 1e-13))), peak: pk, rms: Math.sqrt(sq / n) };
+  }
+}
+
+/* ---------- Çözücü ---------- */
+class Decoder {
+  constructor(fs, on) {
+    this.fs = fs; this.on = on || (() => {});
+    this.dec = Math.max(1, Math.round(fs / 12000)); this.fd = fs / this.dec; this.ms = this.fd / 1000;
+    this.N = Math.ceil(430 * this.fd);                  // en uzun mod (P7, 406 sn) halkaya sığar
+    this.X = new Float64Array(this.N); this.Y = new Float64Array(this.N);
+    this.n = 0; this.sx = 0; this.sy = 0; this.pr = 0; this.pi = 0;
+    this.spec = new Spectrum(fs); this.auto = true; this.smooth = 1; this.lastE = 0; this.m2 = 0; this.m4 = 0; this.rx = null;
+    this.setBand(900);
+    this.hist = new Float64Array(this.taps * 2); this.hp = 0; this.dc = 0;
+    this.stepN = Math.max(1, Math.round(this.ms)); this.sc = 0;
+    this.ev = []; this.run = 0; this.pend = null; this.rx = null; this.last = null; this.fsk = null; this.fskHold = 0; this.uE = 0; this.uD = 0;
+  }
+  // Beklerken geniş bant (kaymış VIS tonları kesilmesin), resim sırasında kullanıcının bandı
+  setBand(bw) { this.bw = bw; this.design(this.rx && !this.rx.seek ? bw : Math.max(bw, 1000)); }
+  design(bw) {                                         // karmaşık bant geçiren FIR, merkez 1750 Hz
+    this.taps = 2 * Math.round(this.fs * .002) + 1; const n = this.taps, c = (n - 1) / 2; let s = 0;
+    const h = new Float64Array(n); this.hr = new Float64Array(n); this.hi = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const t = i - c, w = .54 + .46 * Math.cos(Math.PI * t / c), a = 2 * Math.PI * bw / this.fs;
+      h[i] = (t ? Math.sin(a * t) / (Math.PI * t) : a / Math.PI) * w; s += h[i];
+    }
+    for (let i = 0; i < n; i++) { const p = 2 * Math.PI * 1750 / this.fs * (i - c); this.hr[i] = h[i] / s * Math.cos(p); this.hi[i] = -h[i] / s * Math.sin(p); }
+    // Süzülmüş beyaz gürültünün bir örneklik özilintisi: frekansı 1750 Hz'e çeken yanlılık bununla çıkarılır
+    let r0 = 0, r1 = 0; for (let i = 0; i < n; i++) { r0 += h[i] * h[i]; if (i + this.dec < n) r1 += h[i] * h[i + this.dec]; }
+    const ph = 2 * Math.PI * 1750 / this.fd; this.nx = r1 / r0 * Math.cos(ph); this.ny = r1 / r0 * Math.sin(ph);
+  }
+  meter(x) { for (let i = 0; i < x.length; i++) if (this.spec.push(x[i])) this.on('meter', this.spec.run()); }
+
+  process(x) {
+    const T = this.taps, H = this.hist, hr = this.hr, hi = this.hi;
+    for (let i = 0; i < x.length; i++) {
+      const v = x[i]; if (this.spec.push(v)) { const r = this.spec.run(); r.freq = this.n > 400 ? this.f(this.n - 2 - 25 * this.ms, this.n - 2) : 0; this.on('meter', r); }
+      H[this.hp] = H[this.hp + T] = v; if (++this.hp === T) this.hp = 0;
+      if (++this.dc < this.dec) continue; this.dc = 0;
+      let a = 0, b = 0;
+      for (let k = 0, j = this.hp; k < T; k++, j++) { const u = H[j]; a += u * hr[k]; b += u * hi[k]; }
+      // FM zarfı sabittir; 2. ve 4. momentten gürültü gücü: S = sqrt(2*M2^2 - M4), N = M2 - S
+      const pw = a * a + b * b, al = 6.7 / this.fd; this.m2 += (pw - this.m2) * al; this.m4 += (pw * pw - this.m4) * al;
+      const nz = this.m2 - Math.sqrt(Math.max(0, 2 * this.m2 * this.m2 - this.m4));
+      this.sx += a * this.pr + b * this.pi - nz * this.nx; this.sy += b * this.pr - a * this.pi - nz * this.ny; this.pr = a; this.pi = b;
+      const q = this.n % this.N; this.X[q] = this.sx; this.Y[q] = this.sy; this.n++;
+      if (++this.sc >= this.stepN) { this.sc = 0; this.tick(); }
+    }
+  }
+  /* [a,b) örnek aralığındaki genlik ağırlıklı ortalama frekans; uçlar kesirli olabilir */
+  f(a, b) {
+    const N = this.N, X = this.X, Y = this.Y; if (a < 0) a = 0;
+    let i = Math.floor(a), u = a - i, p = i % N, q = (i + 1) % N; const ax = X[p] + (X[q] - X[p]) * u, ay = Y[p] + (Y[q] - Y[p]) * u;
+    i = Math.floor(b); u = b - i; p = i % N; q = (i + 1) % N; const bx = X[p] + (X[q] - X[p]) * u, by = Y[p] + (Y[q] - Y[p]) * u;
+    return Math.atan2(by - ay, bx - ax) * this.fd / 6.283185307179586;
+  }
+
+  tick() {
+    const n = this.n - 2; if (n < 1500 * this.ms) return;
+    if (this.auto && !(n < this.hold)) { this.checkVis(n); this.checkAvt(n); this.checkNarrow(n); if (!this.rx) this.checkSync(n); }
+    if (this.pend && n >= this.pend.until) { const p = this.pend; this.pend = null; this.hold = n + 60 * this.ms; this.start(p.m, p.t0, { off: p.off, how: 'VIS' }); }
+    if (!this.rx || this.rx.k > this.rx.m.L * .97) this.checkId(n);
+    if (this.rx) this.advance(n);
+  }
+  offer(m, t0, off, score, wait) {
+    if (!this.pend || score < this.pend.score) this.pend = { m, t0, off, score, until: this.pend ? Math.max(this.pend.until, t0 > this.n ? t0 : 0) : this.n + wait * this.ms };
+  }
+  checkVis(E) {
+    const ms = this.ms, b = 30 * ms, g = 5 * ms, stop = this.f(E - b + g, E - g);
+    if (stop < 1040 || stop > 1360) return;
+    for (const nb of [8, 16]) {
+      const s = E - (nb + 2) * b, st = this.f(s + g, s + b - g); if (Math.abs(st - stop) > 70) continue;
+      const l1 = this.f(s - 270 * ms, s - 145 * ms), l2 = this.f(s - 140 * ms, s - 15 * ms);
+      if (Math.abs(l1 - l2) > 40) continue;
+      const off = (l1 + l2) / 2 - 1900; if (Math.abs(off) > 160 || Math.abs(st - off - 1200) > 60 || Math.abs(stop - off - 1200) > 60) continue;
+      let code = 0, err = Math.abs(st - off - 1200) + Math.abs(stop - off - 1200), ok = true;
+      for (let i = 0; i < nb && ok; i++) {
+        const v = this.f(s + (i + 1) * b + g, s + (i + 2) * b - g) - off - 1200, d = Math.abs(Math.abs(v) - 100);
+        if (d > 85) ok = false; err += d; if (v < 0) code |= 1 << i;
+      }
+      const m = ok && BYRAW[code]; if (!m || (nb === 16) !== (code > 255)) continue;
+      // Bit sınırlarının tam yeri: kenarlara yakın dar pencerelerle hizalama cezası
+      const e1 = this.f(s - 9 * ms, s - 1 * ms) - off - 1900, e2 = this.f(s + 1 * ms, s + 9 * ms) - off - 1200;
+      err += (Math.abs(e1) + Math.abs(e2)) / 4;
+      this.on('vis', m);
+      if (m.id === 'AVT') this.offer(m, E + (32 * AVT_FRAME + .305) * ms, off, 1e4 - E / 1e6, 32 * AVT_FRAME - 5);
+      else this.offer(m, E + (m.pre || 0) * ms, off, err, 26);
+    }
+  }
+  checkAvt(E) {
+    const b = AVT_BIT * this.ms, g = b * .2, s = E - 17 * b, v = this.f(s + g, s + b - g); if (Math.abs(v - 1900) > 110) return;
+    let w = 0, e = Math.abs(v - 1900), mean = v - 1900;
+    for (let i = 1; i <= 16; i++) { const q = this.f(s + i * b + g, s + (i + 1) * b - g) - 1900, d = Math.abs(Math.abs(q) - 300); if (d > 150) return; e += d; mean += q - Math.sign(q) * 300; w = w << 1 | (q > 0 ? 1 : 0); }
+    const h = w >> 8, l = w & 255; if (h + l !== 255 || h < 0x40 || h > 0x5f) return;
+    const left = (h - 0x40) * AVT_FRAME + .305, m = BYID.AVT;
+    if (!this.pend) this.on('vis', m);
+    this.offer(m, E + left * this.ms, mean / 17, e, Math.max(5, left - 3));
+  }
+  checkNarrow(E) {
+    const b = 22 * this.ms, g = b * .2, s = E - 25 * b, v = this.f(s + g, s + b - g); if (Math.abs(v - 1900) > 70) return;
+    const pre = this.f(s - 85 * this.ms, s - 8 * this.ms); if (Math.abs(pre - 2100) > 70) return;
+    const c = []; let e = 0, mean = 0;
+    for (let k = 0; k < 4; k++) { let x = 0; for (let i = 0; i < 6; i++) { const q = this.f(s + (1 + k * 6 + i) * b + g, s + (2 + k * 6 + i) * b - g) - 2000; e += Math.abs(Math.abs(q) - 100); mean += q - Math.sign(q) * 100; if (q < 0) x |= 1 << i; } c.push(x); if (k === 0 && x !== 0x2d || k === 1 && x !== 0x15) return; }
+    if ((c[2] ^ 0x15) !== c[3] || !BYN[c[2]]) return;
+    this.on('vis', BYN[c[2]]); this.offer(BYN[c[2]], E, mean / 24, e, 26);
+  }
+  /* VIS kaçırıldıysa: senkron darbelerinin aralığından modu bul */
+  checkSync(n) {
+    const ms = this.ms, v = this.f(n - 3.5 * ms, n);
+    if (v > 1120 && v < 1290) { this.run++; return; }
+    const r = this.run; this.run = 0; if (r < 1 || r > 24) return;
+    const c = n - ms * (1 + 3.5 / 2 + (r - 1) / 2), ev = this.ev; ev.push(c); if (ev.length > 80) ev.shift();
+    if (this.pend || ev.length < 6) return;
+    let best = null;
+    for (const m of MODES) {
+      if (m.narrow || m.syncAt < 0) continue; const T = m.T * ms; let hit = 0, err = 0, first = c;
+      for (let j = 1; j <= 6; j++) for (let i = ev.length - 2; i >= 0; i--) { const d = Math.abs(ev[i] - c + j * T); if (d < 1.6 * ms) { hit++; err += d / j; first = ev[i]; break; } }
+      if (hit < 5) continue;
+      let inside = 0; for (const e of ev) if (e > c - 6.1 * T) inside++;
+      if (inside > hit + 2) continue;
+      if (Math.abs(r - (m.syncD - 2)) > 5) err += 2 * ms;
+      if (!best || err < best.err - .05 * ms) best = { m, err, first };
+    }
+    if (best) this.start(best.m, best.first - (best.m.syncAt + best.m.syncD / 2) * ms, { off: 0, how: 'senkron' });
+  }
+  force(m) {
+    this.pend = null; if (this.rx) this.finish('kesildi');
+    if (m.syncAt < 0) this.start(m, this.n, { off: 0, how: 'elle' });
+    else this.rx = { m, seek: this.n, k: 0 }, this.on('seek', m);
+  }
+
+  start(m, t0, o) {
+    if (this.rx && !this.rx.seek) this.finish('kesildi');
+    this.ev = []; this.fsk = null; this.uE = 0; this.uD = 0;
+    const P = {}; for (const i of m.line(0)) if (i[0] === 'C') P[i[2]] = new Float32Array(m.w * m.L);
+    this.rx = { m, t0, off: o.off || 0, how: o.how, e: this.lastE, k: 0, P, vote: 0, swap: false, jumps: [], miss: 0, bad: 0,
+      img: new Uint8ClampedArray(m.w * m.outH * 4), date: new Date() };
+    for (let i = 3; i < this.rx.img.length; i += 4) this.rx.img[i] = 255;
+    this.design(this.bw); this.on('start', this.rx);
+  }
+  advance(n) {
+    const r = this.rx, m = r.m, ms = this.ms;
+    if (r.seek) {
+      const T = m.T * ms; if (n < r.seek + 6.3 * T) return;
+      let best = 1e9, bd = 0; const W = m.syncD * ms, sc = (m.lo - m.sf) * .9;
+      for (let d = 0; d < T; d += .5 * ms) { let c = 0; for (let k = 0; k < 6; k++) c += Math.min(1, Math.abs(this.f(r.seek + d + k * T, r.seek + d + k * T + W) - m.sf) / sc); if (c < best) { best = c; bd = d; } }
+      const t = r.seek + bd - m.syncAt * ms; this.rx = null; this.start(m, t, { off: 0, how: 'elle' }); return;
+    }
+    while (this.rx === r && r.k < m.L && n >= this.lineT(r, r.k + 1) + 3 * ms) {
+      this.decodeLine(r, r.k); this.compose(r, r.k);
+      if (m.syncAt >= 0) {
+        const a = this.lineT(r, r.k) + m.syncAt * ms, W = m.syncD * ms, c = Math.min(1, Math.abs(this.f(a + W * .2, a + W * .8) - m.sf - r.off) / ((m.lo - m.sf) * .9));
+        r.sync = r.sync === undefined ? 1 - c : r.sync * .85 + (1 - c) * .15;
+        r.miss = c > .6 ? r.miss + 1 : 0;
+        r.bad = r.sync < .25 ? r.bad + m.T : 0;
+      }
+      r.k++;
+      if (r.miss >= 6 && r.miss % 3 === 0 && r.k > 8) this.relock(r);
+      if (r.k >= 6 && (r.k % 8 === 0 || r.k === 6)) this.fit(r);
+      this.on('line', r);
+      if (r.bad > (r.how === 'VIS' ? 12000 : 5000)) { this.finish('sinyal kayboldu'); return; }
+    }
+    if (this.rx === r && r.k >= m.L) this.finish('tamam');
+  }
+  stop() { this.pend = null; if (this.rx) { if (this.rx.seek) { this.rx = null; this.on('idle'); } else this.finish('durduruldu'); } }
+  finish(why) {
+    const r = this.rx; this.rx = null; this.design(Math.max(this.bw, 1000)); r.why = why; r.end = this.n;
+    if (r.k >= 6) { this.fit(r); this.render(r); if (r.fitted && r.k * r.m.T > 30000) this.lastE = r.e; }
+    this.last = r; this.on('done', r);
+  }
+  jump(r, k) { let d = 0; for (const j of r.jumps) if (k >= j.k) d += j.d; return d; }
+  /* Ses akışı takılıp örnek kaybolduysa satır fazı sıçrar: yeni fazı bul, sıçramayı kayda geçir */
+  relock(r) {
+    const m = r.m, ms = this.ms, T = m.T * ms * (1 + r.e), W = m.syncD * ms, sc = (m.lo - m.sf) * .9;
+    const at = (k, d) => { const a = this.lineT(r, k) + m.syncAt * ms + d; return Math.min(1, Math.abs(this.f(a, a + W) - m.sf - r.off) / sc); };
+    let best = 9, bd = 0; const lim = this.n - 4 * ms - W;
+    for (let d = -T / 2; d < T / 2; d += .5 * ms) { let c = 0; for (let k = r.k - 5; k < r.k; k++) c += this.lineT(r, k) + m.syncAt * ms + d < lim ? at(k, d) / 5 : .2; if (c < best) { best = c; bd = d; } }
+    if (best > .35) return;
+    for (let z = bd - ms, e = bd + ms, b = 9; z <= e; z += .1 * ms) { let c = 0; for (let k = r.k - 5; k < r.k; k++) c += at(k, z); if (c < b) { b = c; bd = z; } }
+    let k0 = r.k - 5; while (k0 > 1 && at(k0 - 1, bd) + .15 < at(k0 - 1, 0)) k0--;
+    r.jumps.push({ k: k0, d: bd }); r.miss = 0; r.bad = 0; r.sync = 1 - best; this.render(r);
+  }
+  lineT(r, k) { return r.t0 + this.jump(r, k) + this.uD * this.ms + k * r.m.T * this.ms * (1 + r.e + this.uE); }
+
+  /* Eğiklik ve faz: tüm satırların senkron darbelerine en iyi oturan doğru */
+  fit(r) {
+    const m = r.m, ms = this.ms, K = r.k; if (m.syncAt < 0) return;
+    const W = m.syncD * ms, R = Math.round(6 * ms), D = 4 * R + 1, sc = (m.lo - m.sf) * .9, T = m.T * ms * (1 + r.e), prof = new Float32Array(K * D);
+    for (let k = 0; k < K; k++) { const b = r.t0 + this.jump(r, k) + k * T + m.syncAt * ms - 2 * R; for (let j = 0; j < D; j++) prof[k * D + j] = Math.min(1, Math.abs(this.f(b + j, b + j + W) - m.sf - r.off) / sc); }
+    const cost = (d, s) => { let c = 0; for (let k = 0; k < K; k++) { const x = 2 * R + d + s * k; if (x < 0 || x >= D - 1) { c++; continue; } const i = Math.floor(x), u = x - i, o = k * D + i; c += prof[o] * (1 - u) + prof[o + 1] * u; } return c; };
+    const free = K * m.T > 4000, maxS = free ? Math.min(R / K, 8e-4 * T) : 0; let best = 1e9, bd = 0, bs = 0;
+    const scan = (d0, dr, dn, s0, sr, sn) => { for (let a = -sn; a <= sn; a++) { const s = s0 + (sn ? sr * a / sn : 0); for (let b = -dn; b <= dn; b++) { const d = d0 + dr * b / dn, c = cost(d, s); if (c < best - 1e-9) { best = c; bd = d; bs = s; } } } };
+    scan(0, R, Math.round(R / 2), 0, maxS, free ? 24 : 0);
+    for (const z of [3, 1, .35]) scan(bd, z, 6, bs, free ? Math.min(maxS, z * 2 / K) : 0, free ? 6 : 0);
+    r.quality = 1 - best / K; if (r.quality < .3) return;
+    const e = r.e + bs / (m.T * ms); if (Math.abs(e) > 3e-3) return;
+    const moved = Math.max(Math.abs(bd), Math.abs(bd + bs * K)) / ms;
+    r.t0 += bd; r.e = e; r.fitted = free;
+    if (r.how !== 'VIS') {
+      const v = []; for (let k = 0; k < K; k++) { const a = this.lineT(r, k) + m.syncAt * ms; v.push(this.f(a + W * .25, a + W * .75) - m.sf); }
+      v.sort((a, b) => a - b); const o = v[K >> 1]; if (Math.abs(o) < 200) r.off = o;
+    }
+    if (moved > .06 || r.how !== 'VIS') this.render(r);
+  }
+  decodeLine(r, k) {
+    const m = r.m, ms = this.ms * (1 + r.e + this.uE), T0 = this.lineT(r, k), sc = 255 / (m.hi - m.lo); let t = 0;
+    for (const it of m.line(k)) {
+      const a = T0 + t * ms; t += it[1];
+      if (it[3] === 'P') { const v = this.f(a + .8 * ms, a + 3.8 * ms) - r.off; r.vote += (v > 1900) === !!(k & 1) ? 1 : -1; }
+      if (it[0] !== 'C') continue;
+      const p = r.P[it[2]], px = it[1] * ms / m.w, h = Math.max(px, ('UVC'.includes(it[2]) ? .6 : .3) * this.ms) * this.smooth / 2, end = a + it[1] * ms, gd = .5 * this.ms;   // gd: süzgeç geçişinin kenar piksellerini boyamasını önler
+      for (let x = 0, o = k * m.w; x < m.w; x++) {
+        const c = a + (x + .5) * px; let u = c - h, v = c + h;
+        if (u < a + gd) { u = a + gd; v = Math.max(v, u + 2 * h); } if (v > end - gd) { v = end - gd; u = Math.min(u, v - 2 * h); }            // komşu ayırıcı tonlar resme sızmasın
+        p[o + x] = (this.f(u, v) - r.off - m.lo) * sc;
+      }
+    }
+  }
+  compose(r, k) {
+    const m = r.m, w = m.w, P = r.P, I = r.img;
+    const put = (y, x, R, G, B) => { for (let j = 0; j < m.lh; j++) { const i = ((y * m.lh + j) * w + x) * 4; I[i] = R; I[i + 1] = G; I[i + 2] = B; } };
+    const yuv = (y, x, Y, U, V) => { Y = 1.164457 * (Y - 16); U -= 128; V -= 128; put(y, x, Y + 1.596128 * U, Y - .813022 * U - .391786 * V, Y + 2.017364 * V); };
+    const o = k * w;
+    if (m.type === 'rgb') for (let x = 0; x < w; x++) put(k, x, P.R[o + x], P.G[o + x], P.B[o + x]);
+    else if (m.type === 'yuv') for (let x = 0; x < w; x++) yuv(k, x, P.Y[o + x], P.U[o + x], P.V[o + x]);
+    else if (m.type === 'bw') for (let x = 0; x < w; x++) yuv(k, x, P.Y[o + x], 128, 128);
+    else if (m.type === 'pd') for (let x = 0; x < w; x++) { yuv(2 * k, x, P.Y[o + x], P.U[o + x], P.V[o + x]); yuv(2 * k + 1, x, P.Z[o + x], P.U[o + x], P.V[o + x]); }
+    else {
+      const sw = r.how !== 'VIS' && r.vote < 0; if (sw !== r.swap) { r.swap = sw; for (let i = 0; i < k; i++) this.compose(r, i); }
+      const a = sw ? (k & 1 ? k : k - 1) : k & ~1, b = a + 1;   // a: R-Y satırı, b: B-Y satırı
+      for (let y = Math.max(0, a); y <= k; y++) for (let x = 0; x < w; x++)
+        yuv(y, x, P.Y[y * w + x], a >= 0 ? P.C[a * w + x] : 128, b <= k ? P.C[b * w + x] : a > 1 ? P.C[(a - 1) * w + x] : 128);
+    }
+  }
+  render(r) { r.vote = 0; for (let k = 0; k < r.k; k++) this.decodeLine(r, k); for (let k = 0; k < r.k; k++) this.compose(r, k); }
+  /* Elle eğiklik/faz/yumuşatma sonrası, ses hâlâ bellekteyse yeniden çiz */
+  redraw() { const r = this.rx && !this.rx.seek ? this.rx : this.last; if (!r || this.n - r.t0 > this.N - 100) return null; this.render(r); return r; }
+
+  checkId(E) {
+    const ms = this.ms, b = 22 * ms, g = b * .2;
+    if (this.fsk) {
+      const s = this.fsk;
+      while (this.fsk && E >= s.t + 6 * b) {
+        let c = 0; for (let i = 0; i < 6; i++) if (this.f(s.t + i * b + g, s.t + (i + 1) * b - g) < 2000) c |= 1 << i;
+        s.t += 6 * b;
+        if (s.end) { if (c === (s.x & 63) && s.txt.trim()) this.on('id', s.txt.trim()); this.fsk = null; }
+        else if (c === 1 && s.txt) s.end = true;
+        else { s.txt += String.fromCharCode(c + 32); s.x ^= c; if (s.txt.length > 17) this.fsk = null; }
+      }
+      return;
+    }
+    const s = E - 7 * b; let e = 0;
+    const seq = [1, 0, 1, 0, 1, 0, 1]; // başlangıç biti + 0x2A (LSB önce)
+    for (let i = 0; i < 7; i++) { const v = this.f(s + i * b + g, s + (i + 1) * b - g) - (seq[i] ? 1900 : 2100); if (Math.abs(v) > 75) { if (this.idBest) break; return; } e += Math.abs(v); }
+    if (Math.abs(this.f(s - 80 * ms, s - 10 * ms) - 2100) > 70 && !this.idBest) return;
+    // İlk uyan andan sonra birkaç ms bekleyip pencerenin ortasını al
+    if (!this.idBest) this.idBest = { a: E };
+    let inside = true; for (let i = 0; i < 7; i++) if (Math.abs(this.f(s + i * b + g, s + (i + 1) * b - g) - (seq[i] ? 1900 : 2100)) > 75) inside = false;
+    if (inside && E - this.idBest.a < 14 * ms) return;
+    this.fsk = { t: (this.idBest.a + E) / 2, txt: '', x: 0 }; this.idBest = null;
+  }
+}
+
+function wav(x, fs) {
+  const b = new ArrayBuffer(44 + x.length * 2), v = new DataView(b), s = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  s(0, 'RIFF'); v.setUint32(4, 36 + x.length * 2, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, fs, true); v.setUint32(28, fs * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, x.length * 2, true);
+  new Int16Array(b, 44).set(Int16Array.from(x, a => Math.max(-1, Math.min(1, a)) * 32767));
+  return new Blob([b], { type: 'audio/wav' });
+}
+root.SSTV = { MODES, BYID, encode, Decoder, Spectrum, wav };
+})(typeof self !== 'undefined' ? self : globalThis);
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), LS = 'tarama1900'; // Kayit anahtari: degisirse eski arsiv ve ayarlar gorunmez olur.
+let cfg = { bw: 750, gain: 0, vol: 70, txMode: 'M1', rxMode: 'M1', call: '', text: 'CQ SSTV', inDev: '', outDev: '', oLoop: true, oVox: true, oFsk: true, oCrop: true };
+try { Object.assign(cfg, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(cfg)); } catch (e) {} };
+const say = t => { $('msg').textContent = t; };
+const lamp = (id, on) => $(id).classList.toggle('on', !!on);
+const FS = 48000;
+
+/* ---------- Analog göstergeler ---------- */
+const FONT = '"Bahnschrift","DIN Alternate","Arial Narrow",sans-serif';
+class Meter {
+  constructor(id, o) { this.c = $(id); this.o = o; this.v = 0; this.p = 0; this.t = 0; new ResizeObserver(() => this.face()).observe(this.c); this.face(); }
+  set(x) { this.t = Math.max(-.03, Math.min(1.04, x)); }
+  face() {
+    const r = Math.min(2, devicePixelRatio || 1), W = this.c.clientWidth || 300, H = W / 1.72; this.W = W; this.H = H; this.r = r;
+    this.c.width = W * r; this.c.height = H * r; const f = this.f = document.createElement('canvas'); f.width = W * r; f.height = H * r;
+    const g = f.getContext('2d'); g.scale(r, r); this.cx = W / 2; this.cy = H * 1.12; this.R = H * .86;
+    const bg = g.createRadialGradient(W / 2, H * 1.05, H * .1, W / 2, H * .6, W * .62);
+    bg.addColorStop(0, '#fff3cd'); bg.addColorStop(.55, '#f3e2b2'); bg.addColorStop(1, '#cfae6c'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.textAlign = 'center'; g.textBaseline = 'middle'; const { cx, cy, R, o } = this, s = H / 170;
+    const arc = (a, b, rr, w, col) => { g.beginPath(); g.arc(cx, cy, rr, this.ang(a) - Math.PI / 2, this.ang(b) - Math.PI / 2); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
+    arc(0, 1, R, 1.6 * s, '#2a2118'); for (const [a, b, col] of o.zones || []) arc(a, b, R - 5 * s, 6 * s, col);
+    for (const [x, l, red] of o.ticks) {
+      const a = this.ang(x), sn = Math.sin(a), cs = -Math.cos(a), big = l !== undefined && l !== null; g.beginPath();
+      g.moveTo(cx + sn * R, cy + cs * R); g.lineTo(cx + sn * (R + (big ? 10 : 6) * s), cy + cs * (R + (big ? 10 : 6) * s));
+      g.lineWidth = (big ? 2 : 1) * s; g.strokeStyle = red ? '#b32a14' : '#2a2118'; g.stroke();
+      if (big) { g.fillStyle = red ? '#b32a14' : '#2a2118'; g.font = `600 ${13.5 * s}px ${FONT}`; g.fillText(l, cx + sn * (R + 20 * s), cy + cs * (R + 20 * s)); }
+    }
+    g.fillStyle = '#2a2118'; g.font = `600 ${15 * s}px ${FONT}`; g.fillText(o.title, cx, H * .56); g.font = `${11.5 * s}px ${FONT}`; g.fillStyle = '#6b5532'; g.fillText(o.unit, cx, H * .665);
+    this.draw(0);
+  }
+  ang(x) { return (-.82 + 1.64 * x); }
+  draw(dt) {
+    dt = Math.min(.05, dt); for (let i = 0; i < 4; i++) { const h = dt / 4; this.v += ((this.t - this.p) * 260 - this.v * 23) * h; this.p += this.v * h; }
+    const g = this.c.getContext('2d'), { W, H, cx, cy, R, r } = this, s = H / 170; g.setTransform(r, 0, 0, r, 0, 0); g.drawImage(this.f, 0, 0, W, H);
+    const a = this.ang(this.p), n = (dx, col, w) => { g.beginPath(); g.moveTo(cx + dx, cy + dx); g.lineTo(cx + Math.sin(a) * R * 1.05 + dx, cy - Math.cos(a) * R * 1.05 + dx); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
+    n(3 * s, '#00000030', 3 * s); n(0, '#1a120c', 1.9 * s);
+    g.beginPath(); g.arc(cx, H + 6 * s, 25 * s, 0, 7); g.fillStyle = '#1d1714'; g.fill();
+    const gl = g.createLinearGradient(0, 0, W * .6, H); gl.addColorStop(0, '#ffffff50'); gl.addColorStop(.32, '#ffffff10'); gl.addColorStop(.33, '#fff0'); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#0006'; g.lineWidth = 4; g.strokeRect(0, 0, W, H);
+  }
+}
+// S9 = -30 dBFS, bir S birimi 6 dB; skala S0..S9 yüzde 60, üstü +30 dB
+const sPos = db => db <= -30 ? Math.max(0, (db + 84) / 54 * .6) : .6 + (db + 30) / 30 * .4;
+const fPos = f => (f - 1100) / 1300;
+const M = {
+  sig: new Meter('mSig', { title: 'Sinyal', unit: 'S birimi, S9 = −30 dBFS ses', zones: [[.6, 1, '#c5331d']],
+    ticks: [...Array(10).keys()].map(i => [i / 9 * .6, i % 2 ? i : null]).concat([[.733, '+10', 1], [.867, '+20', 1], [1, '+30', 1]]) }),
+  snr: new Meter('mSnr', { title: 'Sinyal / gürültü', unit: 'dB', zones: [[0, .25, '#c5331d'], [.25, .5, '#d99a2b'], [.5, 1, '#5d8a3c']],
+    ticks: [...Array(9).keys()].map(i => [i / 8, i % 2 ? null : i * 5]) }),
+  frq: new Meter('mFrq', { title: 'Video frekansı', unit: 'Hz', zones: [[fPos(1150), fPos(1250), '#c5331d'], [fPos(1500), fPos(2300), '#8c8a76']],
+    ticks: [1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300].map(f => [fPos(f), [1200, 1500, 1900, 2300].includes(f) ? f : null, f === 1200]) }),
+  out: new Meter('mOut', { title: 'Çıkış', unit: 'yüzde, tam ölçek', zones: [[.9, 1, '#c5331d']], ticks: [...Array(11).keys()].map(i => [i / 10, i % 2 ? null : i * 10, i > 9]) })
+};
+
+/* ---------- Düğmeler ---------- */
+function knob(label, o) {
+  const d = document.createElement('div'); d.className = 'knob';
+  d.innerHTML = '<div class="dial" role="slider" tabindex="0"></div><span></span><output></output>';
+  const [k, s, out] = d.children; s.textContent = label; k.setAttribute('aria-label', label); k.setAttribute('aria-valuemin', o.min); k.setAttribute('aria-valuemax', o.max); k.title = 'Sürükleyin, tekerlekle çevirin; çift tık sıfırlar';
+  const api = { v: o.val, set(v, quiet) {
+    v = Math.max(o.min, Math.min(o.max, Math.round(v / o.step) * o.step)); api.v = v;
+    k.style.setProperty('--a', (-140 + 280 * (v - o.min) / (o.max - o.min)) + 'deg'); out.textContent = o.fmt(v); k.setAttribute('aria-valuenow', v); k.setAttribute('aria-valuetext', o.fmt(v));
+    if (!quiet) o.on(v);
+  } };
+  let y0 = null, v0; const range = o.max - o.min;
+  k.addEventListener('pointerdown', e => { k.setPointerCapture(e.pointerId); y0 = e.clientY - e.clientX; v0 = api.v; });
+  k.addEventListener('pointermove', e => { if (y0 !== null) api.set(v0 + (y0 - (e.clientY - e.clientX)) / 220 * range * (e.shiftKey ? .1 : 1)); });
+  for (const t of ['pointerup', 'pointercancel']) k.addEventListener(t, () => { y0 = null; });
+  k.addEventListener('wheel', e => { e.preventDefault(); api.set(api.v - Math.sign(e.deltaY) * o.step * (o.wheel || 1)); }, { passive: false });
+  k.addEventListener('dblclick', () => api.set(o.def));
+  k.addEventListener('keydown', e => { const q = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 10, PageDown: -10 }[e.key]; if (q) { e.preventDefault(); api.set(api.v + q * o.step); } else if (e.key === 'Home') api.set(o.def); });
+  $('knobs').insertBefore(d, $('knobs').querySelector('.seg')); api.set(o.val, true); return api;
+}
+
+/* ---------- Çözücü bağlantısı ---------- */
+let rxShown = null, dirty = false, visUntil = 0, spec = null, state = 'off', out = 0;
+const dec = new SSTV.Decoder(FS, onDec);
+dec.setBand(cfg.bw);
+function onDec(t, v) {
+  if (t === 'meter') {
+    spec = v; if (!v.freq) v.freq = 0;
+    if (state === 'tx') out = v.peak;
+    return;
+  }
+  if (t === 'vis') { visUntil = performance.now() + 1200; return; }
+  if (t === 'seek') { $('vMode').textContent = v.id + ' aranıyor'; say(v.name + ': senkron darbeleri aranıyor. Yaklaşık ' + Math.ceil(v.T * 6.3 / 1000) + ' saniye sürer.'); $('rxIdle').hidden = true; return; }
+  if (t === 'start') { rxShown = v; kSlant.set(0, true); kPhase.set(0, true); $('rxIdle').hidden = true; $('vId').textContent = '------'; const c = $('rx'); c.width = v.m.w; c.height = v.m.outH; dirty = true;
+    say(v.m.name + ' alınıyor (' + ({ VIS: 'VIS kodundan tanındı', senkron: 'VIS yok, senkron aralığından tanındı', elle: 'elle başlatıldı' })[v.how] + ').'); return; }
+  if (t === 'line') { dirty = true; return; }
+  if (t === 'done') { dirty = true; if (v.k >= 8) store(v); say(v.m.name + ' alımı bitti: ' + (v.why === 'tamam' ? 'resim tamam' : v.why + ', ' + v.k + '/' + v.m.L + ' satır') + '.'); return; }
+  if (t === 'id') { $('vId').textContent = v; if (lastShot && Date.now() - lastShot.t < 60000) { lastShot.call = v; dbPut(lastShot); film(); } }
+}
+function redraw() { if (dec.redraw()) dirty = true; else if (rxShown) say('Bu resmin sesi artık bellekte değil, yeniden çizilemiyor.'); }
+const sign = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+const kGain = knob('Giriş kazancı', { min: -20, max: 40, step: 1, def: 0, val: cfg.gain, fmt: v => sign(v) + ' dB', on: v => { cfg.gain = v; save(); if (inGain) inGain.gain.value = 10 ** (v / 20); } });
+const kVol = knob('Çıkış seviyesi', { min: 0, max: 100, step: 1, def: 70, val: cfg.vol, fmt: v => v + ' %', on: v => { cfg.vol = v; save(); if (txGain) txGain.gain.value = v / 90; } });
+const kSlant = knob('Eğiklik', { min: -1000, max: 1000, step: 5, def: 0, val: 0, fmt: v => sign(v) + ' ppm', on: v => { dec.uE = v * 1e-6; redraw(); } });
+const kPhase = knob('Yatay faz', { min: -60, max: 60, step: .5, def: 0, val: 0, fmt: v => sign(v).replace('.', ',') + ' ms', on: v => { dec.uD = v; redraw(); } });
+const segs = [...document.querySelectorAll('[data-bw]')], showBw = () => segs.forEach(b => b.setAttribute('aria-pressed', +b.dataset.bw === cfg.bw));
+segs.forEach(b => b.onclick = () => { cfg.bw = +b.dataset.bw; save(); dec.setBand(cfg.bw); showBw(); }); showBw();
+
+/* ---------- Ses ---------- */
+let ctx, tap, inGain, txGain, stream, srcNode, txSrc, txInfo, txT0, port, busy = false;
+async function audio() {
+  if (!ctx) {
+    ctx = new AudioContext({ sampleRate: FS, latencyHint: 'playback' });
+    inGain = ctx.createGain(); inGain.gain.value = 10 ** (cfg.gain / 20); txGain = ctx.createGain(); txGain.gain.value = cfg.vol / 90; txGain.connect(ctx.destination);
+    const mute = ctx.createGain(); mute.gain.value = 0; mute.connect(ctx.destination);
+    try {
+      const code = "registerProcessor('tap',class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1920);this.n=0}process(i){const c=i[0];const L=c.length?c[0].length:128;for(let k=0;k<L;k++){let v=0;for(let j=0;j<c.length;j++)v+=c[j][k]/c.length;this.b[this.n++]=v;if(this.n===this.b.length){this.port.postMessage(this.b.slice());this.n=0}}return true}})";
+      await ctx.audioWorklet.addModule('data:text/javascript;base64,' + btoa(code));   // file:// altında blob: reddediliyor, data: çalışıyor
+      tap = new AudioWorkletNode(ctx, 'tap', { numberOfOutputs: 1 }); tap.port.onmessage = e => feed(e.data);
+    } catch (e) {                                       // AudioWorklet yasaksa eski yöntem
+      tap = ctx.createScriptProcessor(2048, 1, 1); tap.onaudioprocess = e => feed(new Float32Array(e.inputBuffer.getChannelData(0)));
+    }
+    tap.connect(mute);
+    if (cfg.outDev) await sink(cfg.outDev);
+  }
+  if (ctx.state !== 'running') await ctx.resume();
+}
+function feed(x) {
+  if (busy) return;
+  if (state === 'rx' || state === 'tx' && $('oLoop').checked) dec.process(x); else if (state === 'tx') dec.meter(x);
+}
+async function sink(id) { try { if (ctx && ctx.setSinkId) await ctx.setSinkId(id); } catch (e) { say('Seçilen ses çıkışı açılamadı, varsayılan çıkış kullanılıyor.'); } }
+async function devices() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+  const L = await navigator.mediaDevices.enumerateDevices();
+  for (const [sel, kind, def] of [['inDev', 'audioinput', 'Varsayılan giriş'], ['outDev', 'audiooutput', 'Varsayılan çıkış']]) {
+    const s = $(sel); s.replaceChildren(new Option(def, ''));
+    L.filter(d => d.kind === kind && d.deviceId && !['default', 'communications'].includes(d.deviceId)).forEach((d, i) => s.add(new Option(d.label || 'Aygıt ' + (i + 1), d.deviceId)));
+    s.value = cfg[sel]; if (s.selectedIndex < 0) s.value = '';
+  }
+}
+function closeIn() { if (srcNode) srcNode.disconnect(); if (stream) stream.getTracks().forEach(t => { t.onended = null; t.stop(); }); srcNode = stream = null; $('bListen').setAttribute('aria-pressed', false); $('bListen').textContent = 'Dinle'; $('bPc').setAttribute('aria-pressed', false); }
+function openIn(st, btn) {
+  stream = st; srcNode = ctx.createMediaStreamSource(new MediaStream(st.getAudioTracks())); srcNode.connect(inGain); inGain.connect(tap); state = 'rx'; $(btn).setAttribute('aria-pressed', true);
+  if (btn === 'bListen') $('bListen').textContent = 'Dinleniyor';
+  st.getAudioTracks()[0].onended = () => { say('Ses kaynağı kapandı.'); listenOff(); };
+  if (!dec.rx && !rxShown) { $('rxIdle').hidden = false; $('rxIdle').firstChild.textContent = 'Sinyal bekleniyor'; $('rxIdle').lastChild.textContent = 'Mod kendiliğinden tanınır'; }
+}
+function listenOff() { closeIn(); if (dec.rx) dec.stop(); if (state === 'rx') state = 'off'; if (!rxShown) { $('rxIdle').hidden = false; $('rxIdle').firstChild.textContent = 'Alıcı kapalı'; $('rxIdle').lastChild.textContent = "Dinle'ye basın ya da bir ses dosyası bırakın"; } }
+const RAW = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };  // tarayıcı ses işlemleri SSTV'yi bozar
+async function listen() {
+  if (state === 'tx' || busy) return;
+  if ($('bListen').getAttribute('aria-pressed') === 'true') return listenOff();
+  try {
+    await audio(); const id = cfg.inDev; let st;
+    try { st = await navigator.mediaDevices.getUserMedia({ audio: Object.assign({}, RAW, id ? { deviceId: { exact: id } } : {}) }); }
+    catch (e) { if (!id || e.name === 'NotAllowedError') throw e; st = await navigator.mediaDevices.getUserMedia({ audio: RAW }); say('Kayıtlı ses girişi bulunamadı, varsayılan giriş açıldı.'); }
+    closeIn(); openIn(st, 'bListen'); await devices(); if (!dec.rx) say('Dinleniyor. VIS kodu ya da senkron darbeleri gelince çözüm başlar.');
+  } catch (e) { say(e.name === 'NotAllowedError' ? 'Mikrofon izni verilmedi. Adres çubuğundaki izin simgesinden ses girişine izin verip yeniden deneyin.' : 'Ses girişi açılamadı: ' + e.message); }
+}
+$('bListen').onclick = listen;
+$('bPc').onclick = async () => {
+  if (state === 'tx' || busy) return;
+  if ($('bPc').getAttribute('aria-pressed') === 'true') return listenOff();
+  try {
+    await audio(); const st = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: RAW, systemAudio: 'include' });
+    if (!st.getAudioTracks().length) { st.getTracks().forEach(t => t.stop()); return say('Seçilen pencerede ses paylaşılmadı. Yeniden deneyip paylaşım penceresindeki ses anahtarını açın.'); }
+    closeIn(); openIn(st, 'bPc'); say('Bilgisayarın sesi dinleniyor.');
+  } catch (e) { say('Bilgisayar sesi alınamadı: ' + e.message); }
+};
+$('inDev').onchange = async e => { cfg.inDev = e.target.value; save(); if ($('bListen').getAttribute('aria-pressed') === 'true') { listenOff(); await listen(); } };
+$('outDev').onchange = async e => { cfg.outDev = e.target.value; save(); await sink(cfg.outDev); };
+$('bStop').onclick = () => { if (dec.rx || dec.pend) dec.stop(); else say('Şu an alınan bir resim yok.'); };
+$('bForce').onclick = () => { if (state !== 'rx') return say("Elle başlatmak için önce Dinle'ye basın."); dec.force(SSTV.BYID[$('rxMode').value]); };
+
+async function decodeFile(f) {
+  if (busy || state === 'tx') return say('Önce süren işlemi bitirin.');
+  try {
+    await audio(); say(f.name + ' okunuyor.'); const b = await ctx.decodeAudioData(await f.arrayBuffer());
+    if (dec.rx) dec.stop(); busy = true; const n = b.length, nc = b.numberOfChannels, ch = [...Array(nc).keys()].map(i => b.getChannelData(i)), before = shots.length, g = 10 ** (cfg.gain / 20);
+    for (let p = 0; p < n + FS * 1.5; p += 24000) {
+      const x = new Float32Array(24000); for (let i = 0; i < 24000 && p + i < n; i++) { let v = 0; for (const c of ch) v += c[p + i]; x[i] = v / nc * g; }
+      dec.process(x); await new Promise(r => setTimeout(r));
+    }
+    if (dec.rx) dec.stop();
+    const got = shots.length - before; say(got > 0 ? f.name + ': ' + got + ' resim çözüldü.' : f.name + ' içinde SSTV sinyali bulunamadı.');
+  } catch (e) { say('Dosya çözülemedi. Tarayıcının açabildiği bir ses dosyası seçin (WAV, MP3, OGG, FLAC, M4A).'); }
+  busy = false;
+}
+$('bFile').onclick = () => $('fAudio').click(); $('fAudio').onchange = e => { if (e.target.files[0]) decodeFile(e.target.files[0]); e.target.value = ''; };
+
+/* ---------- Verici ---------- */
+let pic = null, txData = null;
+function testCard(c, w, h) {
+  c.fillStyle = '#6d6d66'; c.fillRect(0, 0, w, h); c.strokeStyle = '#ddd8c4'; c.lineWidth = Math.max(1, w / 320);
+  const s = w / 16; c.beginPath(); for (let x = s / 2; x < w; x += s) { c.moveTo(x, 0); c.lineTo(x, h); } for (let y = (h % s) / 2; y < h; y += s) { c.moveTo(0, y); c.lineTo(w, y); } c.stroke();
+  c.save(); c.beginPath(); c.arc(w / 2, h / 2, h * .43, 0, 7); c.clip(); const L = w / 2 - h * .43, D = h * .86, T = h * .07;
+  ['#e9e6d8', '#e4d43a', '#3cc9d2', '#45b944', '#c93fb8', '#cf2d25', '#2c42bb'].forEach((k, i) => { c.fillStyle = k; c.fillRect(L + D * i / 7, T, D / 7 + 1, D * .42); });
+  for (let i = 0; i < 8; i++) { const v = Math.round(i * 255 / 7); c.fillStyle = `rgb(${v},${v},${v})`; c.fillRect(L + D * i / 8, T + D * .42, D / 8 + 1, D * .14); }
+  c.fillStyle = '#101014'; c.fillRect(L, T + D * .56, D, D * .2); for (let i = 0; i < D; i += 1) { const f = 4 + 36 * i / D, v = Math.sin(i * i / D * 1.3) > 0 ? 235 : 20; c.fillStyle = `rgb(${v},${v},${v})`; c.fillRect(L + i, T + D * .76, 1, D * .24); }
+  c.fillStyle = '#f4efdc'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${D * .125}px ${FONT}`; c.fillText(cfg.call || 'TARAMA 1900', w / 2, T + D * .665, D * .84); c.restore();
+}
+function compose() {
+  const m = SSTV.BYID[cfg.txMode], c = $('tx'); c.width = m.w; c.height = m.outH; const g = c.getContext('2d', { willReadFrequently: true }), w = c.width, h = c.height;
+  if (!pic) testCard(g, w, h);
+  else {
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high'; const k = Math[cfg.oCrop ? 'max' : 'min'](w / pic.width, h / pic.height);
+    g.drawImage(pic, (w - pic.width * k) / 2, (h - pic.height * k) / 2, pic.width * k, pic.height * k);
+  }
+  const put = (t, y, z) => { if (!t) return; g.font = `700 ${z}px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; g.lineWidth = z / 5; g.strokeStyle = '#14100c'; g.strokeText(t, w * .03, y, w * .94); g.fillStyle = '#ffe9a8'; g.fillText(t, w * .03, y, w * .94); };
+  if (pic) put(cfg.call, h * .13, h * .12); put(cfg.text, h * .965, h * .085);
+  txData = g.getImageData(0, 0, w, h);
+}
+function makeTx() { compose(); const m = SSTV.BYID[cfg.txMode]; return Object.assign(SSTV.encode(m, txData.data, { fs: FS, vox: cfg.oVox, call: cfg.oFsk ? cfg.call : '' }), { m }); }
+async function ptt(on) { if (port) try { await port.setSignals({ requestToSend: on, dataTerminalReady: on }); } catch (e) { say('PTT hattı yanıt vermiyor: ' + e.message); } }
+async function txStart() {
+  if (busy) return; if (state === 'tx') return txStop();
+  busy = true; await audio(); if (dec.rx) dec.stop();
+  say('Sinyal hazırlanıyor.'); await new Promise(r => setTimeout(r, 30));
+  txInfo = makeTx(); const b = ctx.createBuffer(1, txInfo.samples.length, FS); b.copyToChannel(txInfo.samples, 0); txInfo.samples = null;
+  try { inGain.disconnect(); } catch (e) {} txGain.connect(tap); txSrc = ctx.createBufferSource(); txSrc.buffer = b; txSrc.connect(txGain); txSrc.onended = txStop;
+  await ptt(true); txT0 = ctx.currentTime + (port ? .25 : .05); txSrc.start(txT0); state = 'tx'; busy = false; $('bTx').setAttribute('aria-pressed', true); $('bTx').textContent = 'Yayını kes';
+  say(txInfo.m.name + ' yayında, süre ' + mmss(txInfo.total / 1000) + '.');
+}
+async function txStop() {
+  if (state !== 'tx') return; txSrc.onended = null; const early = ctx.currentTime < txT0 + txInfo.total / 1000 - .2; try { txSrc.stop(); } catch (e) {}
+  // Son parçalar çözücüye ulaşsın diye kısa bekleme
+  if (!early) await new Promise(r => setTimeout(r, 250));
+  txSrc.disconnect(); try { txGain.disconnect(tap); } catch (e) {} await ptt(false); if (early && dec.rx) dec.stop(); if (!early && $('oLoop').checked) dec.process(new Float32Array(FS / 4)); if (dec.rx) dec.stop();
+  state = stream ? 'rx' : 'off'; if (stream) inGain.connect(tap); out = 0; txInfo = null; compose(); $('bTx').setAttribute('aria-pressed', false); $('bTx').textContent = 'Yayına çık'; say(early ? 'Yayın kesildi.' : 'Yayın tamamlandı.');
+}
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0').replace('60', '59');
+$('bTx').onclick = () => txStart().catch(e => { busy = false; ptt(false); say('Yayın başlatılamadı: ' + e.message); });
+const dl = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+const stamp = d => { d = new Date(d); const p = n => String(n).padStart(2, '0'); return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()); };
+$('bWav').onclick = () => { if (state === 'tx' || busy) return say('Önce yayının bitmesini bekleyin.'); say('WAV hazırlanıyor.'); setTimeout(() => { const t = makeTx(); dl(SSTV.wav(t.samples, FS), 'SSTV-' + t.m.id + '-' + stamp(Date.now()) + '.wav'); say('WAV dosyası indirildi.'); }, 30); };
+async function loadPic(f) { if (state === 'tx') return say('Yayın sürerken resim değiştirilemez.'); try { pic = await createImageBitmap(f); compose(); say('Resim vericiye yüklendi.'); } catch (e) { say('Bu resim açılamadı. PNG, JPEG ya da WebP deneyin.'); } }
+$('bPic').onclick = () => $('fPic').click(); $('fPic').onchange = e => { if (e.target.files[0]) loadPic(e.target.files[0]); e.target.value = ''; };
+$('bCard').onclick = () => { if (state !== 'tx') { pic = null; compose(); } };
+$('bPtt').onclick = async () => {
+  if (!navigator.serial) return say('Bu tarayıcı seri portu desteklemiyor. Chrome ya da Edge kullanın.');
+  if (port) { await ptt(false); await port.close(); port = null; $('bPtt').setAttribute('aria-pressed', false); $('bPtt').textContent = 'Seri PTT bağla'; return; }
+  let p; try { p = await navigator.serial.requestPort(); await p.open({ baudRate: 9600 }); port = p; await ptt(false); $('bPtt').setAttribute('aria-pressed', true); $('bPtt').textContent = 'Seri PTT bağlı'; say('PTT hazır: yayın sırasında RTS ve DTR çekilir.'); } catch (e) { say('Seri port açılmadı: ' + e.message); }
+};
+for (const [id, fn] of [['rxDrop', decodeFile], ['txDrop', loadPic]]) {
+  const el = $(id); el.ondragover = e => { e.preventDefault(); el.classList.add('drop'); }; el.ondragleave = () => el.classList.remove('drop');
+  el.ondrop = e => { e.preventDefault(); el.classList.remove('drop'); if (e.dataTransfer.files[0]) fn(e.dataTransfer.files[0]); };
+}
+document.addEventListener('paste', e => { const f = [...e.clipboardData.files].find(f => f.type.startsWith('image/')); if (f) loadPic(f); });
+
+/* ---------- Mod listeleri ve ayarlar ---------- */
+for (const sel of ['rxMode', 'txMode']) {
+  const s = $(sel); let g = null;
+  for (const m of SSTV.MODES) { if (!g || g.label !== m.fam) { g = document.createElement('optgroup'); g.label = m.fam; s.append(g); } g.append(new Option(m.name + ' · ' + m.w + '×' + m.outH + ' · ' + mmss(m.sec), m.id)); }
+  s.value = cfg[sel]; if (!s.value) s.value = cfg[sel] = 'M1'; s.onchange = () => { cfg[sel] = s.value; save(); if (sel === 'txMode' && state !== 'tx') compose(); };
+}
+for (const id of ['call', 'text']) { $(id).value = cfg[id]; $(id).oninput = () => { cfg[id] = id === 'call' ? $(id).value.toLocaleUpperCase('en') : $(id).value; save(); if (state !== 'tx') compose(); }; }
+for (const id of ['oLoop', 'oVox', 'oFsk', 'oCrop']) { $(id).checked = cfg[id]; $(id).onchange = () => { cfg[id] = $(id).checked; save(); if (id === 'oCrop' && state !== 'tx') compose(); }; }
+
+/* ---------- Arşiv (IndexedDB, yalnız bu bilgisayarda) ---------- */
+let db = null, shots = [], lastShot = null;
+const dbo = m => db && db.transaction('s', m).objectStore('s'), dbPut = s => { const o = dbo('readwrite'); if (o) o.put(s); };
+try { const q = indexedDB.open(LS, 1); q.onupgradeneeded = () => q.result.createObjectStore('s', { keyPath: 't' }); q.onsuccess = () => { db = q.result; dbo('readonly').getAll().onsuccess = e => { shots = e.target.result.concat(shots); film(); }; }; q.onerror = () => {}; } catch (e) {}
+function store(r) {
+  const c = document.createElement('canvas'); c.width = r.m.w; c.height = r.m.outH; c.getContext('2d').putImageData(new ImageData(r.img, r.m.w, r.m.outH), 0, 0);
+  let t = Date.now(); while (shots.some(s => s.t === t)) t++;
+  lastShot = { t, mode: r.m.name, id: r.m.id, k: r.k, L: r.m.L, call: '', url: c.toDataURL('image/png') }; shots.push(lastShot); dbPut(lastShot); film();
+}
+function film() {
+  $('empty').hidden = shots.length > 0;
+  $('film').replaceChildren(...shots.slice().sort((a, b) => b.t - a.t).map(s => {
+    const d = document.createElement('div'); d.className = 'shot'; const i = new Image(); i.src = s.url; i.alt = s.mode + ' resmi'; const p = document.createElement('p');
+    p.textContent = s.mode + (s.call ? ' · ' + s.call : '') + (s.k < s.L ? ' · eksik' : ''); p.append(document.createElement('br'), new Date(s.t).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }));
+    const b = document.createElement('div'); const add = (t, f) => { const x = document.createElement('button'); x.textContent = t; x.onclick = f; b.append(x); };
+    const blob = async () => (await fetch(s.url)).blob();
+    add('Kaydet', async () => dl(await blob(), 'SSTV-' + s.id + '-' + stamp(s.t) + '.png')); add('Gönder', async () => loadPic(await blob()));
+    add('Sil', e => { if (e.target.textContent === 'Sil') { e.target.textContent = 'Emin?'; setTimeout(() => { if (e.target.isConnected) e.target.textContent = 'Sil'; }, 2500); return; } shots = shots.filter(x => x !== s); const o = dbo('readwrite'); if (o) o.delete(s.t); film(); });
+    d.append(i, p, b); return d;
+  }));
+}
+
+/* ---------- Tayf ekranı: P7 fosforu gibi sarı-yeşil art ışıma ---------- */
+const sc = $('scope'), sg = sc.getContext('2d'), F0 = 1000, F1 = 2500, fall = document.createElement('canvas'), fg = fall.getContext('2d'); fall.width = 256; fall.height = 130;
+let shownSpec = null, sm = new Float32Array(256);
+function drawScope() {
+  const r = Math.min(2, devicePixelRatio || 1), W = sc.clientWidth, H = 236; if (sc.width !== Math.round(W * r)) { sc.width = Math.round(W * r); sc.height = H * r; }
+  if (spec && spec !== shownSpec) {
+    shownSpec = spec; fg.drawImage(fall, 0, 1); const im = fg.createImageData(256, 1);
+    for (let x = 0; x < 256; x++) {
+      const f = (F0 + (F1 - F0) * x / 255) / spec.hz, i = Math.floor(f), u = f - i, db = 10 * Math.log10((spec.power[i] || 0) * (1 - u) + (spec.power[i + 1] || 0) * u + 1e-10), v = Math.max(0, Math.min(1, (db + 80) / 72));
+      sm[x] = Math.max(v, sm[x] * .82); const q = v * v; im.data.set([q * 225, 18 + q * 232, 8 + q * 105, 255], x * 4);
+    }
+    fg.putImageData(im, 0, 0);
+  }
+  sg.setTransform(r, 0, 0, r, 0, 0); sg.fillStyle = '#070b06'; sg.fillRect(0, 0, W, H); const X = f => (f - F0) / (F1 - F0) * W;
+  sg.imageSmoothingEnabled = true; sg.drawImage(fall, 0, 100, W, H - 100); sg.textAlign = 'center'; sg.font = `12px ${FONT}`;
+  for (const f of [1200, 1500, 1900, 2300]) { sg.strokeStyle = f === 1200 ? '#ff6a4a66' : '#d8f06a3a'; sg.lineWidth = 1; sg.beginPath(); sg.moveTo(X(f), 17); sg.lineTo(X(f), H); sg.stroke(); sg.fillStyle = f === 1200 ? '#ff9a7d' : '#c9dc7c'; sg.fillText(f, X(f), 12); }
+  sg.beginPath(); for (let x = 0; x < 256; x++) sg.lineTo(x / 255 * W, 97 - sm[x] * 76); sg.strokeStyle = '#e6ff8a'; sg.lineWidth = 1.6; sg.shadowColor = '#c8f040'; sg.shadowBlur = 8; sg.stroke(); sg.shadowBlur = 0;
+}
+
+/* ---------- Ekran döngüsü ---------- */
+let prev = performance.now();
+function frame(now) {
+  const dt = (now - prev) / 1000; prev = now; const live = state !== 'off' || busy, r = dec.rx && !dec.rx.seek ? dec.rx : null;
+  if (live && spec) { M.sig.set(sPos(spec.level)); M.snr.set(spec.snr / 40); M.frq.set(spec.level > -75 && spec.freq > 900 ? fPos(spec.freq) : -.03); } else { M.sig.set(0); M.snr.set(0); M.frq.set(-.03); if (!live) sm.fill(0); }
+  M.out.set(state === 'tx' ? out : 0); for (const k in M) M[k].draw(dt); drawScope();
+  lamp('lPow', live); lamp('lVis', now < visUntil); lamp('lSync', r && r.sync > .5); lamp('lRx', dec.rx); lamp('lTx', state === 'tx');
+  if (dirty && rxShown) {
+    dirty = false; const v = rxShown, g = $('rx').getContext('2d'); g.putImageData(new ImageData(v.img, v.m.w, v.m.outH), 0, 0);
+    if (r) { g.fillStyle = '#e6ff8a'; g.fillRect(0, Math.min(v.m.outH - 1, v.k * v.m.outH / v.m.L), v.m.w, Math.max(1, v.m.outH / 256)); }
+    $('vMode').textContent = v.m.name; $('vLine').textContent = v.k + '/' + v.m.L; $('vOff').textContent = sign(Math.round(v.off)) + ' Hz'; $('vPpm').textContent = v.fitted ? sign(Math.round(v.e * 1e6)) + ' ppm' : 'ölçüm';
+  }
+  if (state === 'tx' && txInfo && txData) {
+    const t = (ctx.currentTime - txT0) * 1000, y = Math.max(0, Math.min(1, (t - txInfo.header) / (txInfo.imgEnd - txInfo.header))) * txData.height, g = $('tx').getContext('2d');
+    g.putImageData(txData, 0, 0); g.fillStyle = '#0a0d0899'; g.fillRect(0, y, txData.width, txData.height); g.fillStyle = '#ff5a35'; g.fillRect(0, y, txData.width, Math.max(1, txData.height / 200));
+    $('bTx').textContent = 'Kes ' + mmss(Math.max(0, (txInfo.total - t) / 1000));
+  }
+  requestAnimationFrame(frame);
+}
+window.addEventListener('beforeunload', () => { if (port) port.setSignals({ requestToSend: false, dataTerminalReady: false }); });
+compose(); devices().catch(() => {}); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
