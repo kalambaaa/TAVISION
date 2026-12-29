@@ -761,7 +761,13 @@ function onDec(t, v) {
   if (t === 'done') { dirty = true; if (v.k >= 8) store(v); say(v.m.name + ' alımı bitti: ' + (v.why === 'tamam' ? 'resim tamam' : v.why + ', ' + v.k + '/' + v.m.L + ' satır') + '.'); return; }
   if (t === 'id') { $('vId').textContent = v; if (lastShot && Date.now() - lastShot.t < 60000) { lastShot.call = v; dbPut(lastShot); film(); } }
 }
-function redraw() { if (dec.redraw()) dirty = true; else if (rxShown) say('Bu resmin sesi artık bellekte değil, yeniden çizilemiyor.'); }
+let fixT = 0;
+function redraw() {
+  const r = dec.redraw(); if (r) dirty = true;
+  // Elle düzeltilen resim arşivde de düzelsin
+  if (r && lastShot && lastRx === r) { clearTimeout(fixT); fixT = setTimeout(() => { if (shots.includes(lastShot)) { lastShot.url = pngUrl(r); dbPut(lastShot); film(); } }, 400); }
+  if (!r && rxShown) say('Bu resmin sesi artık bellekte değil, yeniden çizilemiyor.');
+}
 const sign = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
 const kGain = knob('Giriş kazancı', { min: -20, max: 40, step: 1, def: 0, val: cfg.gain, fmt: v => sign(v) + ' dB', on: v => { cfg.gain = v; save(); if (inGain) inGain.gain.value = 10 ** (v / 20); } });
 const kVol = knob('Çıkış seviyesi', { min: 0, max: 100, step: 1, def: 70, val: cfg.vol, fmt: v => v + ' %', on: v => { cfg.vol = v; save(); if (txGain) txGain.gain.value = v / 90; } });
@@ -862,7 +868,7 @@ function testCard(c, w, h) {
   ['#e9e6d8', '#e4d43a', '#3cc9d2', '#45b944', '#c93fb8', '#cf2d25', '#2c42bb'].forEach((k, i) => { c.fillStyle = k; c.fillRect(L + D * i / 7, T, D / 7 + 1, D * .42); });
   for (let i = 0; i < 8; i++) { const v = Math.round(i * 255 / 7); c.fillStyle = `rgb(${v},${v},${v})`; c.fillRect(L + D * i / 8, T + D * .42, D / 8 + 1, D * .14); }
   c.fillStyle = '#101014'; c.fillRect(L, T + D * .56, D, D * .2); for (let i = 0; i < D; i += 1) { const f = 4 + 36 * i / D, v = Math.sin(i * i / D * 1.3) > 0 ? 235 : 20; c.fillStyle = `rgb(${v},${v},${v})`; c.fillRect(L + i, T + D * .76, 1, D * .24); }
-  c.fillStyle = '#f4efdc'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${D * .125}px ${FONT}`; c.fillText(cfg.call || 'TARAMA 1900', w / 2, T + D * .665, D * .84); c.restore();
+  c.fillStyle = '#f4efdc'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${D * .125}px ${FONT}`; c.fillText(cfg.call || 'TAVISION', w / 2, T + D * .665, D * .84); c.restore();
 }
 function compose() {
   const m = SSTV.BYID[cfg.txMode], c = $('tx'); c.width = m.w; c.height = m.outH; const g = c.getContext('2d', { willReadFrequently: true }), w = c.width, h = c.height;
@@ -922,13 +928,13 @@ for (const id of ['call', 'text']) { $(id).value = cfg[id]; $(id).oninput = () =
 for (const id of ['oLoop', 'oVox', 'oFsk', 'oCrop']) { $(id).checked = cfg[id]; $(id).onchange = () => { cfg[id] = $(id).checked; save(); if (id === 'oCrop' && state !== 'tx') compose(); }; }
 
 /* ---------- Arşiv (IndexedDB, yalnız bu bilgisayarda) ---------- */
-let db = null, shots = [], lastShot = null;
+let db = null, shots = [], lastShot = null, lastRx = null;
 const dbo = m => db && db.transaction('s', m).objectStore('s'), dbPut = s => { const o = dbo('readwrite'); if (o) o.put(s); };
 try { const q = indexedDB.open(LS, 1); q.onupgradeneeded = () => q.result.createObjectStore('s', { keyPath: 't' }); q.onsuccess = () => { db = q.result; dbo('readonly').getAll().onsuccess = e => { shots = e.target.result.concat(shots); film(); }; }; q.onerror = () => {}; } catch (e) {}
+const pngUrl = r => { const c = document.createElement('canvas'); c.width = r.m.w; c.height = r.m.outH; c.getContext('2d').putImageData(new ImageData(r.img, r.m.w, r.m.outH), 0, 0); return c.toDataURL('image/png'); };
 function store(r) {
-  const c = document.createElement('canvas'); c.width = r.m.w; c.height = r.m.outH; c.getContext('2d').putImageData(new ImageData(r.img, r.m.w, r.m.outH), 0, 0);
   let t = Date.now(); while (shots.some(s => s.t === t)) t++;
-  lastShot = { t, mode: r.m.name, id: r.m.id, k: r.k, L: r.m.L, call: '', url: c.toDataURL('image/png') }; shots.push(lastShot); dbPut(lastShot); film();
+  lastShot = { t, mode: r.m.name, id: r.m.id, k: r.k, L: r.m.L, call: '', url: pngUrl(r) }; lastRx = r; shots.push(lastShot); dbPut(lastShot); film();
 }
 function film() {
   $('empty').hidden = shots.length > 0;

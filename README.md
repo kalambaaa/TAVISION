@@ -6,6 +6,12 @@ Windows için, analog kadranlı, eski cihaz görünümlü SSTV alıcı-vericisi.
 
 ![Robot 36 yayını iç döngüyle geri çözülürken](ekran.png)
 
+## Kullanım videosu
+
+https://github.com/user-attachments/assets/8c60e5de-410e-443d-bf47-f7f13b502139
+
+Türkçe anlatımlı, 2 dakika 46 saniye. Videodaki sinyaller yapay örneklerdir.
+
 ## Kullanım
 
 1. **Releases** bölümünden `TAVISION.exe` dosyasını indirip çalıştırın.
